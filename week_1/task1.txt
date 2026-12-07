@@ -1,0 +1,54 @@
+/*
+Distributed Computing Laboratory 
+Assignment 1: Java RMI and State Machine Modelling
+
+For each problem, develop a distributed application using Java RMI. The application must involve
+ multiple clients/nodes interacting through remote method invocations.
+Before implementation, students must:Identify the different states of the application.Draw a state
+ transition diagram.Identify the events and conditions triggering state transitions.Design the 
+ necessary remote interfaces and methods.Implement the application using Java RMI.Demonstrate the 
+ handling of concurrent requests and invalid operations.
+ 
+ Problem 1: Distributed Tic-Tac-Toe
+Develop a two-player Tic-Tac-Toe game using Java RMI. Each player operates through a separate 
+client, while the game state is maintained and updated through remote interactions.
+The application must manage player registration, turn allocation, move validation, board updates, 
+winning conditions and game termination. Ensure that simultaneous or out-of-turn moves do not
+ result in an inconsistent game state.
+ 
+ Problem 2: Distributed Nim – Multiplayer Strategy Game
+Develop a multiplayer version of the Nim game using Java RMI. The game consists of multiple piles
+ containing a specified number of objects. Players take turns removing one or more objects from 
+ exactly one pile. The player who removes the last object wins.
+The application must support player registration, turn management, move validation, pile updates,
+ winner identification and handling of players who fail to respond within a specified time.
+ 
+ Problem 3: Distributed Mastermind – Collaborative Code Breaking
+Develop a distributed code-breaking application using Java RMI. A secret four-digit code must be 
+discovered by players through successive guesses. For every guess, the application must report the 
+number of correctly positioned digits and the number of correct digits in incorrect positions.
+Distribute the evaluation of a guess across multiple computational nodes, with each node evaluating
+ a designated portion of the code. An aggregation node must combine the partial results and return
+  the feedback to the player.
+The application must handle result aggregation, incomplete responses from computational nodes and 
+game termination.
+
+Problem 4: Distributed Treasure Hunt – Multi-Agent Exploration
+Develop a distributed grid-based treasure hunt application using Java RMI. Multiple explorers,
+ operating through independent clients, explore a common virtual grid containing treasures, 
+ obstacles and traps.
+Each explorer can move through the grid, discover information and share discoveries with other 
+explorers. The application must maintain the global environment while ensuring that two explorers 
+cannot occupy the same cell simultaneously.
+Implement movement validation, treasure discovery, resource management, information sharing and 
+mission completion. Consider situations involving simultaneous movement requests and explorer 
+disconnections.
+
+
+Each group must submit:State transition diagram(s).Distributed system architecture diagram.Java RMI
+ interface design.Complete Java source code.Test cases demonstrating normal execution, invalid 
+ operations and concurrent requests.
+The emphasis is on state-machine modelling and distributed coordination, not merely on implementing
+ the game logic.
+
+**/
