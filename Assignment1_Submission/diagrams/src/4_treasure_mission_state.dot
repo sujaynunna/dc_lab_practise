@@ -1,0 +1,12 @@
+digraph G {
+ graph [dpi=200, fontname="Arial", nodesep=0.7, ranksep=0.8, bgcolor=white, pad=0.2];
+ node [shape=box, style="rounded,filled", fillcolor="#eef2f7", color="#334155", fontname="Arial-Bold", fontsize=12, margin="0.18,0.10"];
+ edge [fontname="Arial", fontsize=10, color="#475569", arrowsize=0.7];
+ start [shape=circle, label="", width=0.18, style=filled, fillcolor=black];
+ end [shape=doublecircle, label="", width=0.14, style=filled, fillcolor=black];
+ start -> IN_PROGRESS [label="  server starts  "];
+ IN_PROGRESS -> IN_PROGRESS [label="  join, move, scan, share, say\ncollect [treasures remain]\ninvalid action (rejected)  "];
+ IN_PROGRESS -> FINISHED [label="  collect() [last treasure]\n/ mission complete  "];
+ IN_PROGRESS -> FINISHED [label="  move() [energy exhausted and\nno active explorer] / mission failed  "];
+ FINISHED -> end [label=""];
+}

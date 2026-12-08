@@ -1,0 +1,18 @@
+digraph G {
+ graph [dpi=200, fontname="Arial", nodesep=0.7, ranksep=0.8, bgcolor=white, pad=0.2];
+ node [shape=box, style="rounded,filled", fillcolor="#eef2f7", color="#334155", fontname="Arial-Bold", fontsize=12, margin="0.18,0.10"];
+ edge [fontname="Arial", fontsize=10, color="#475569", arrowsize=0.7];
+ start [shape=circle, label="", width=0.18, style=filled, fillcolor=black];
+ end [shape=doublecircle, label="", width=0.14, style=filled, fillcolor=black];
+ start -> VALIDATING [label="  submitGuess()  "];
+ VALIDATING -> REJECTED [label="  bad input, game not in progress\nor node unavailable  "];
+ VALIDATING -> DISTRIBUTED [label="  valid / evaluate() on\nall nodes in parallel  "];
+ DISTRIBUTED -> AGGREGATING [label="  all partial results in time  "];
+ DISTRIBUTED -> INCOMPLETE [label="  a node times out or fails  "];
+ AGGREGATING -> RECORDING [label="  exact and misplaced\ncomputed  "];
+ RECORDING -> RECORDED [label="  game still IN_PROGRESS\n/ attempts + 1  "];
+ RECORDING -> REJECTED [label="  game ended meanwhile  "];
+ INCOMPLETE -> end [label="  ERROR, not counted  "];
+ REJECTED -> end [label="  ERROR  "];
+ RECORDED -> end [label="  OK or WIN  "];
+}

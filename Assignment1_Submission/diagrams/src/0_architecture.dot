@@ -1,0 +1,20 @@
+digraph G {
+ graph [dpi=200, fontname="Arial", nodesep=0.7, ranksep=0.8, bgcolor=white, pad=0.2, rankdir=LR, ranksep=0.7, nodesep=0.3];
+ node [shape=box, style="rounded,filled", fillcolor="#eef2f7", color="#334155", fontname="Arial-Bold", fontsize=12, margin="0.18,0.10"];
+ edge [fontname="Arial", fontsize=10, color="#475569", arrowsize=0.7];
+
+ node [fontname="Arial", fontsize=15]; edge [fontsize=13]; graph [fontsize=15];
+ registry [shape=cylinder, label="RMI Registry :1099\n(created inside the\nrunning server JVM)", fillcolor="#fef3c7"];
+ subgraph cluster_c { label="Client machines / JVMs"; color="#94a3b8"; style=rounded;
+  c1 [label="TicTacToeClient (2)"]; c2 [label="NimClient (N)"]; c3 [label="MastermindClient (N)"]; c4 [label="TreasureHuntClient (N)\n+ heartbeat thread"]; }
+ subgraph cluster_s { label="Server JVMs (one game at a time)"; color="#94a3b8"; style=rounded;
+  s1 [label="TicTacToeServer\nboard, turn, state"]; s2 [label="NimServer\npiles, turn, state\n+ timeout thread"];
+  s3 [label="MastermindServer (aggregator)\nsecret, history, state\n+ evaluation thread pool"]; s4 [label="TreasureHuntServer\ngrid, occupancy, explorers\n+ reaper thread"]; }
+ subgraph cluster_n { label="Computational node JVMs (1 to 4)"; color="#94a3b8"; style=rounded;
+  n1 [label="NodeServer 1\nits share of the code"]; n2 [label="NodeServer k\nits share of the code"]; }
+ c1 -> s1 [label="TicTacToeService"]; c2 -> s2 [label="NimService"]; c3 -> s3 [label="MastermindService"]; c4 -> s4 [label="TreasureHuntService"];
+ s3 -> n1 [label="assignPortion()\nevaluate()"]; s3 -> n2 [label="assignPortion()\nevaluate()"];
+ n1 -> s3 [label="registerNode()", style=dashed]; n2 -> s3 [label="registerNode()", style=dashed];
+ {s1 s2 s4} -> registry [style=dotted, arrowhead=none];
+ s3 -> registry [style=dotted, label="rebind()", arrowhead=none];
+}

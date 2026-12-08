@@ -1,0 +1,14 @@
+digraph G {
+ graph [dpi=200, fontname="Arial", nodesep=0.7, ranksep=0.8, bgcolor=white, pad=0.2];
+ node [shape=box, style="rounded,filled", fillcolor="#eef2f7", color="#334155", fontname="Arial-Bold", fontsize=12, margin="0.18,0.10"];
+ edge [fontname="Arial", fontsize=10, color="#475569", arrowsize=0.7];
+ start [shape=circle, label="", width=0.18, style=filled, fillcolor=black];
+ end [shape=doublecircle, label="", width=0.14, style=filled, fillcolor=black];
+ start -> WAITING_FOR_PLAYERS [label=""];
+ WAITING_FOR_PLAYERS -> WAITING_FOR_PLAYERS [label="  register() [count < N]  "];
+ WAITING_FOR_PLAYERS -> IN_PROGRESS [label="  register() [count = N]\n/ turn = player 1, start timer  "];
+ IN_PROGRESS -> IN_PROGRESS [label="  makeMove() [valid, objects remain] / next player, reset timer\nmakeMove() [invalid] / rejected, timer keeps running\ntimeout [2 or more remain] / eliminate, next player  "];
+ IN_PROGRESS -> FINISHED [label="  makeMove() [takes last object]\n/ mover wins  "];
+ IN_PROGRESS -> FINISHED [label="  timeout [1 player remains]\n/ survivor wins  "];
+ FINISHED -> end [label=""];
+}

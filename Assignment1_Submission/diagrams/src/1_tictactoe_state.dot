@@ -1,0 +1,20 @@
+digraph G {
+ graph [dpi=200, fontname="Arial", nodesep=0.7, ranksep=0.8, bgcolor=white, pad=0.2];
+ node [shape=box, style="rounded,filled", fillcolor="#eef2f7", color="#334155", fontname="Arial-Bold", fontsize=12, margin="0.18,0.10"];
+ edge [fontname="Arial", fontsize=10, color="#475569", arrowsize=0.7];
+ start [shape=circle, label="", width=0.18, style=filled, fillcolor=black];
+ end [shape=doublecircle, label="", width=0.14, style=filled, fillcolor=black];
+ start -> WAITING_FOR_PLAYERS [label=""];
+ WAITING_FOR_PLAYERS -> WAITING_FOR_PLAYERS [label="  register() [first player]  "];
+ WAITING_FOR_PLAYERS -> X_TURN [label="  register() [second player]  "];
+ X_TURN -> O_TURN [label="  makeMove(X) [valid, no line,\nboard not full]  "];
+ O_TURN -> X_TURN [label="  makeMove(O) [valid, no line,\nboard not full]  "];
+ X_TURN -> X_TURN [label="  invalid / out of turn\n(rejected)  "];
+ O_TURN -> O_TURN [label="  invalid / out of turn\n(rejected)  "];
+ X_TURN -> X_WON [label="  makeMove(X)\n[completes a line]  "];
+ O_TURN -> O_WON [label="  makeMove(O)\n[completes a line]  "];
+ X_TURN -> DRAW [label="  makeMove(X)\n[board full, no line]  "];
+ X_WON -> end [label=""];
+ O_WON -> end [label=""];
+ DRAW -> end [label=""];
+}

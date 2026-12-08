@@ -1,0 +1,14 @@
+digraph G {
+ graph [dpi=200, fontname="Arial", nodesep=0.7, ranksep=0.8, bgcolor=white, pad=0.2];
+ node [shape=box, style="rounded,filled", fillcolor="#eef2f7", color="#334155", fontname="Arial-Bold", fontsize=12, margin="0.18,0.10"];
+ edge [fontname="Arial", fontsize=10, color="#475569", arrowsize=0.7];
+ start [shape=circle, label="", width=0.18, style=filled, fillcolor=black];
+ end [shape=doublecircle, label="", width=0.14, style=filled, fillcolor=black];
+ start -> WAITING_FOR_NODES [label=""];
+ WAITING_FOR_NODES -> WAITING_FOR_NODES [label="  registerNode() [not all ready]  "];
+ WAITING_FOR_NODES -> IN_PROGRESS [label="  registerNode()\n[every node has its portion]  "];
+ IN_PROGRESS -> IN_PROGRESS [label="  submitGuess() [wrong, attempts left] / record\nsubmitGuess() [invalid or incomplete] / not counted  "];
+ IN_PROGRESS -> FINISHED [label="  submitGuess() [4 exact]\n/ team wins  "];
+ IN_PROGRESS -> FINISHED [label="  submitGuess() [last attempt used]\n/ reveal code  "];
+ FINISHED -> end [label=""];
+}

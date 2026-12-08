@@ -1,0 +1,15 @@
+digraph G {
+ graph [dpi=200, fontname="Arial", nodesep=0.7, ranksep=0.8, bgcolor=white, pad=0.2];
+ node [shape=box, style="rounded,filled", fillcolor="#eef2f7", color="#334155", fontname="Arial-Bold", fontsize=12, margin="0.18,0.10"];
+ edge [fontname="Arial", fontsize=10, color="#475569", arrowsize=0.7];
+ start [shape=circle, label="", width=0.18, style=filled, fillcolor=black];
+ end [shape=doublecircle, label="", width=0.14, style=filled, fillcolor=black];
+ start -> ACTIVE [label="  join() [mission in progress,\nfree cell]  "];
+ ACTIVE -> ACTIVE [label="  move, scan, collect,\nshare, say, heartbeat  "];
+ ACTIVE -> LEFT [label="  leave()  "];
+ ACTIVE -> DISCONNECTED [label="  no contact longer\nthan the timeout  "];
+ ACTIVE -> EXHAUSTED [label="  move() [energy <= 0]  "];
+ LEFT -> end [label="  cell freed  "];
+ DISCONNECTED -> end [label="  cell freed  "];
+ EXHAUSTED -> end [label="  cell freed  "];
+}

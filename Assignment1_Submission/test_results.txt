@@ -1,0 +1,61 @@
+Result | ID | Type | Test case | Observed
+PASS | TTT-01 | Invalid | Move before the second player joins | ERROR: Waiting for the second player.
+PASS | TTT-02 | Normal | Two players register and X starts | X_TURN
+PASS | TTT-03 | Invalid | Third player registers | returned 0
+PASS | TTT-04 | Invalid | O moves out of turn | ERROR: Not your turn.
+PASS | TTT-05 | Invalid | Unknown player id | ERROR: Unknown player.
+PASS | TTT-06 | Invalid | Position outside the board | ERROR: Position out of range.
+PASS | TTT-07 | Invalid | Cell already occupied | ERROR: Cell already occupied.
+PASS | TTT-08 | Normal | X completes a row | X_WON
+PASS | TTT-09 | Invalid | Move after the game ends | ERROR: The game is already over.
+PASS | TTT-10 | Normal | Full board with no line | DRAW
+PASS | TTT-11 | Concurrent | 10 clients register at once | [0, 0, 0, 0, 0, 0, 0, 0, 1, 2]
+PASS | TTT-12 | Concurrent | X sends 9 moves at once | 1 accepted, 1 X on board
+PASS | TTT-13 | Concurrent | Both players claim one free cell at once (O's turn) | [ERROR: Cell already occupied., OK: move accepted.]
+PASS | NIM-01 | Invalid | Move before all players join | ERROR: Waiting for more players.
+PASS | NIM-02 | Normal | Three players register and player 1 starts | IN_PROGRESS, turn 1
+PASS | NIM-03 | Invalid | Registration after the game starts | returned 0
+PASS | NIM-04 | Invalid | Move out of turn | ERROR: Not your turn.
+PASS | NIM-05 | Invalid | Pile does not exist | ERROR: No such pile.
+PASS | NIM-06 | Invalid | Remove zero objects | ERROR: You must remove at least one object.
+PASS | NIM-07 | Invalid | Remove more than the pile holds | ERROR: Pile 1 only has 3 objects.
+PASS | NIM-08 | Normal | Player who takes the last object wins | FINISHED, winner 3
+PASS | NIM-09 | Invalid | Move after the game ends | ERROR: The game is already over.
+PASS | NIM-10 | Timeout | Player 1 stays silent past the limit | active(1)=false, turn 2
+PASS | NIM-11 | Invalid | Eliminated player tries to move | ERROR: You were eliminated (did not respond in time).
+PASS | NIM-12 | Timeout | Second silent player leaves one winner | FINISHED, winner 3
+PASS | NIM-13 | Concurrent | 10 clients register for 2 places | [0, 0, 0, 0, 0, 0, 0, 0, 1, 2]
+PASS | NIM-14 | Concurrent | Player 1 sends the same move 8 times at once | 1 accepted; Pile 1: * * * (3) Pile 2: * * * * * (5) 
+PASS | NIM-15 | Invalid | Server started with only 1 player | refused to start
+PASS | MM-01 | Invalid | Guess before the nodes connect | ERROR: Computational nodes are not all connected yet.
+PASS | MM-02 | Normal | Both nodes register | IN_PROGRESS
+PASS | MM-03 | Invalid | Non-digit guess | ERROR: A guess must be exactly 4 digits.
+PASS | MM-04 | Invalid | Wrong length | ERROR: A guess must be exactly 4 digits.
+PASS | MM-05 | Invalid | Unknown player | ERROR: Unknown player.
+PASS | MM-06 | Normal | Aggregation with repeated digits (secret 1123, guess 3211) | OK: 0 correct position(s), 4 correct digit(s) in the wrong position.
+PASS | MM-07 | Normal | Repeated digit is not counted twice (guess 1111) | OK: 2 correct position(s), 0 correct digit(s) in the wrong position.
+PASS | MM-08 | Normal | Correct code ends the game | WIN: 1123 is the secret code!
+PASS | MM-09 | Invalid | Guess after the game ends | ERROR: The game is already over.
+PASS | MM-10 | Normal | Last attempt used (4 nodes) | Nobody cracked the code. Secret code was: 9876.
+PASS | MM-11 | Node failure | Node 2 is slower than the 2 s limit | ERROR: Incomplete evaluation - node(s) [2] did not respond. The guess was not counted; try again. attempts left 10
+PASS | MM-12 | Node failure | Node 2 process is killed | ERROR: Incomplete evaluation - node(s) [2] did not respond. The guess was not counted; try again.
+PASS | MM-13 | Node failure | Replacement node 2 registers and play resumes | WIN: 5555 is the secret code!
+PASS | MM-14 | Concurrent | 4 players send 20 guesses at once with only 5 attempts | 5 counted, 5 in history, 0 left
+PASS | TH-01 | Normal | Explorer joins the mission | Asha | position (0,0) | energy 500/500 | treasures carried 0 | team 0/3 | active explorers 1 | status ACTIVE
+PASS | TH-02 | Invalid | Move off the grid | ERROR: Cannot move outside the grid.
+PASS | TH-03 | Invalid | Unknown direction | ERROR: Direction must be N, S, E or W.
+PASS | TH-04 | Invalid | Collect where there is no treasure | ERROR: There is no treasure in this cell.
+PASS | TH-05 | Invalid | Unknown explorer | ERROR: Unknown explorer.
+PASS | TH-06 | Normal | Scan reveals nearby cells for 1 energy | OK: scan found 0 treasure(s), 1 trap(s), 0 supply cache(s) within 2 cells.
+PASS | TH-07 | Invalid | Move into a cell held by another explorer | ERROR: Cell (1,0) is occupied by Ravi.
+PASS | TH-08 | Normal | Shared map is announced to others | * Asha shared discoveries (9 new cells)
+PASS | TH-09 | Normal | Text message reaches another explorer | * Asha says: going east
+PASS | TH-10 | Normal | All treasures collected ends the mission | All treasures recovered. Mission complete! Treasures recovered: 3/3 Scoreboard:   Asha - 3 treasure(s), ACTIVE   Ravi - 0 treasure(s), LEFT
+PASS | TH-11 | Invalid | Move after the mission ends | ERROR: The mission is already over.
+PASS | TH-12 | Resource | Last unit of energy spent | OK: moved to (0,1). You ran out of energy and are out of the mission.
+PASS | TH-13 | Concurrent | Two explorers move into one cell, 100 rounds | 100/100 rounds had exactly one winner
+PASS | TH-14 | Disconnect | Explorer with no heartbeat is removed | Vanishes | position (1,0) | energy 500/500 | treasures carried 0 | team 0/3 | active explorers 1 | status DISCONNECTED
+PASS | TH-15 | Disconnect | The freed cell can be entered | OK: moved to (1,0).
+PASS | TH-16 | Invalid | Disconnected explorer tries to act | ERROR: You are no longer in the mission (DISCONNECTED).
+
+Passed: 58  Failed: 0
