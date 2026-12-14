@@ -1,0 +1,16 @@
+[L=  1] CLIENT-Dave    | SEND REGISTER request
+[L= 17] CLIENT-Dave    | RECV REGISTER response from SERVER (carried ts=16)
+[L= 28] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=27)
+[L= 37] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=36)
+[L= 38] CLIENT-Dave    | Bid decided: 180
+[L= 39] CLIENT-Dave    | SEND BID 180
+[L= 44] CLIENT-Dave    | RECV BID_RESULT from SERVER (carried ts=43)
+[L= 48] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=47)
+[L= 56] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=55)
+[L= 65] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=64)
+[L= 73] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=72)
+[L= 74] CLIENT-Dave    | Bid decided: 240
+[L= 75] CLIENT-Dave    | SEND BID 240
+[L= 79] CLIENT-Dave    | RECV BID_RESULT from SERVER (carried ts=78)
+[L= 80] CLIENT-Dave    | SEND LEAVE request
+[L= 96] CLIENT-Dave    | RECV LEAVE response from SERVER (carried ts=95)

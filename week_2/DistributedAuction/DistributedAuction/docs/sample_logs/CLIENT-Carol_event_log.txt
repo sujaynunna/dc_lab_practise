@@ -1,0 +1,17 @@
+[L=  1] CLIENT-Carol   | SEND REGISTER request
+[L= 14] CLIENT-Carol   | RECV REGISTER response from SERVER (carried ts=13)
+[L= 27] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=26)
+[L= 36] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=35)
+[L= 37] CLIENT-Carol   | Bid decided: 200
+[L= 38] CLIENT-Carol   | SEND BID 200
+[L= 46] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=45)
+[L= 47] CLIENT-Carol   | RECV BID_RESULT from SERVER (carried ts=42)
+[L= 57] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=56)
+[L= 58] CLIENT-Carol   | Bid decided: 50
+[L= 59] CLIENT-Carol   | SEND BID 50
+[L= 71] CLIENT-Carol   | RECV BID_RESULT from SERVER (carried ts=70)
+[L= 89] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=88)
+[L= 94] CLIENT-Carol   | RECV AUCTION_CLOSED from SERVER (carried ts=93)
+[L= 95] CLIENT-Carol   | Bid decided: 400
+[L= 96] CLIENT-Carol   | SEND BID 400
+[L=100] CLIENT-Carol   | RECV BID_RESULT from SERVER (carried ts=99)

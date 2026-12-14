@@ -1,0 +1,44 @@
+[L=  1] CLIENT-Bob     | SEND REGISTER request
+[L= 14] CLIENT-Bob     | RECV REGISTER response from SERVER (carried ts=13)
+[L= 15] CLIENT-Bob     | SEND GET_QUESTION request
+[L= 33] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=32)
+[L= 34] CLIENT-Bob     | Answer selected for Q1: B
+[L= 35] CLIENT-Bob     | SEND ANSWER SUBMIT Q1 = B
+[L= 50] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=49)
+[L= 51] CLIENT-Bob     | SEND GET_QUESTION request
+[L= 66] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=65)
+[L= 67] CLIENT-Bob     | SEND ROUND_RESULTS request Q1
+[L= 77] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=76)
+[L= 78] CLIENT-Bob     | Answer selected for Q2: B
+[L= 79] CLIENT-Bob     | SEND ANSWER SUBMIT Q2 = B
+[L= 86] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=85)
+[L= 87] CLIENT-Bob     | SEND GET_QUESTION request
+[L=113] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=112)
+[L=114] CLIENT-Bob     | SEND ROUND_RESULTS request Q2
+[L=127] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=126)
+[L=128] CLIENT-Bob     | Answer selected for Q3: Z
+[L=129] CLIENT-Bob     | SEND ANSWER SUBMIT Q3 = Z
+[L=143] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=142)
+[L=144] CLIENT-Bob     | Answer selected for Q3: A
+[L=145] CLIENT-Bob     | SEND ANSWER SUBMIT Q3 = A
+[L=150] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=149)
+[L=151] CLIENT-Bob     | SEND GET_QUESTION request
+[L=167] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=166)
+[L=168] CLIENT-Bob     | SEND ROUND_RESULTS request Q3
+[L=171] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=170)
+[L=172] CLIENT-Bob     | Answer selected for Q4: A
+[L=173] CLIENT-Bob     | SEND ANSWER SUBMIT Q4 = A
+[L=183] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=182)
+[L=184] CLIENT-Bob     | SEND GET_QUESTION request
+[L=192] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=191)
+[L=193] CLIENT-Bob     | SEND ROUND_RESULTS request Q4
+[L=196] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=195)
+[L=197] CLIENT-Bob     | Answer selected for Q5: B
+[L=198] CLIENT-Bob     | SEND ANSWER SUBMIT Q5 = B
+[L=206] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=205)
+[L=207] CLIENT-Bob     | SEND GET_QUESTION request
+[L=214] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=213)
+[L=215] CLIENT-Bob     | SEND ROUND_RESULTS request Q5
+[L=218] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=217)
+[L=219] CLIENT-Bob     | SEND LEADERBOARD request
+[L=222] CLIENT-Bob     | RECV LEADERBOARD response from SERVER (carried ts=221)

@@ -1,0 +1,45 @@
+[L=  1] CLIENT-Alice   | SEND REGISTER request
+[L=  8] CLIENT-Alice   | RECV REGISTER response from SERVER (carried ts=7)
+[L=  9] CLIENT-Alice   | SEND GET_QUESTION request
+[L= 29] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=28)
+[L= 30] CLIENT-Alice   | Answer selected for Q1: B
+[L= 31] CLIENT-Alice   | SEND ANSWER SUBMIT Q1 = B
+[L= 62] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=61)
+[L= 63] CLIENT-Alice   | SEND GET_QUESTION request
+[L= 71] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=70)
+[L= 72] CLIENT-Alice   | SEND ROUND_RESULTS request Q1
+[L= 75] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=74)
+[L= 76] CLIENT-Alice   | Answer selected for Q2: B
+[L= 77] CLIENT-Alice   | SEND ANSWER SUBMIT Q2 = B
+[L= 82] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=81)
+[L= 83] CLIENT-Alice   | SEND ANSWER SUBMIT Q2 = B
+[L= 92] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=91)
+[L= 93] CLIENT-Alice   | SEND ANSWER SUBMIT Q99 = A
+[L= 97] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=96)
+[L= 98] CLIENT-Alice   | SEND GET_QUESTION request
+[L=114] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=113)
+[L=115] CLIENT-Alice   | SEND ROUND_RESULTS request Q2
+[L=118] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=117)
+[L=119] CLIENT-Alice   | Answer selected for Q3: A
+[L=120] CLIENT-Alice   | SEND ANSWER SUBMIT Q3 = A
+[L=125] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=124)
+[L=126] CLIENT-Alice   | SEND GET_QUESTION request
+[L=153] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=152)
+[L=154] CLIENT-Alice   | SEND ROUND_RESULTS request Q3
+[L=169] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=168)
+[L=170] CLIENT-Alice   | Answer selected for Q4: C
+[L=171] CLIENT-Alice   | SEND ANSWER SUBMIT Q4 = C
+[L=176] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=175)
+[L=177] CLIENT-Alice   | SEND GET_QUESTION request
+[L=187] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=186)
+[L=188] CLIENT-Alice   | SEND ROUND_RESULTS request Q4
+[L=202] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=201)
+[L=203] CLIENT-Alice   | Answer selected for Q5: B
+[L=204] CLIENT-Alice   | SEND ANSWER SUBMIT Q5 = B
+[L=210] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=209)
+[L=211] CLIENT-Alice   | SEND GET_QUESTION request
+[L=226] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=225)
+[L=227] CLIENT-Alice   | SEND ROUND_RESULTS request Q5
+[L=230] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=229)
+[L=231] CLIENT-Alice   | SEND LEADERBOARD request
+[L=234] CLIENT-Alice   | RECV LEADERBOARD response from SERVER (carried ts=233)

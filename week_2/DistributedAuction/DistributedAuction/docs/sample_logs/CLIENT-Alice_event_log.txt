@@ -1,0 +1,14 @@
+[L=  1] CLIENT-Alice   | SEND REGISTER request
+[L=  8] CLIENT-Alice   | RECV REGISTER response from SERVER (carried ts=7)
+[L=  9] CLIENT-Alice   | Bid decided: 120
+[L= 10] CLIENT-Alice   | SEND BID 120
+[L= 25] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=24)
+[L= 26] CLIENT-Alice   | RECV BID_RESULT from SERVER (carried ts=23)
+[L= 34] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=33)
+[L= 44] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=43)
+[L= 45] CLIENT-Alice   | Bid decided: 250
+[L= 46] CLIENT-Alice   | SEND BID 250
+[L= 54] CLIENT-Alice   | RECV BID_RESULT from SERVER (carried ts=53)
+[L= 55] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=54)
+[L= 87] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=86)
+[L= 92] CLIENT-Alice   | RECV AUCTION_CLOSED from SERVER (carried ts=91)

@@ -1,0 +1,9 @@
+[L=  1] CLIENT-Dave    | SEND REGISTER request
+[L= 26] CLIENT-Dave    | RECV REGISTER response from SERVER (carried ts=25)
+[L= 27] CLIENT-Dave    | SEND GET_QUESTION request
+[L= 32] CLIENT-Dave    | RECV QUESTION message from SERVER (carried ts=31)
+[L= 33] CLIENT-Dave    | Answer selected for Q1: B
+[L= 34] CLIENT-Dave    | SEND ANSWER SUBMIT Q1 = B
+[L= 58] CLIENT-Dave    | RECV ANSWER_RESULT from SERVER (carried ts=57)
+[L= 59] CLIENT-Dave    | SEND LEAVE request
+[L= 69] CLIENT-Dave    | RECV LEAVE response from SERVER (carried ts=68)

@@ -1,0 +1,234 @@
+==== SERVER EVENT LOG (deterministic order: Lamport ts, process ID) ====
+[L=  1] SERVER         | Quiz server initialised (lobby open)
+[L=  2] SERVER         | RECV REGISTER request from CLIENT-RAW-TESTER (carried ts=1)
+[L=  3] SERVER         | Registration of '  ' REJECTED: name cannot be empty
+[L=  4] SERVER         | SEND REGISTER [REJECTED] to CLIENT-RAW-TESTER
+[L=  5] SERVER         | RECV REGISTER request from CLIENT-Alice (carried ts=1)
+[L=  6] SERVER         | Registered Alice as P1 (CLIENT-Alice)
+[L=  7] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Alice
+[L= 10] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=9)
+[L= 11] SERVER         | RECV REGISTER request from CLIENT-Bob (carried ts=1)
+[L= 12] SERVER         | Registered Bob as P2 (CLIENT-Bob)
+[L= 13] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Bob
+[L= 16] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=15)
+[L= 17] SERVER         | RECV REGISTER request from CLIENT-Carol (carried ts=1)
+[L= 18] SERVER         | Registered Carol as P3 (CLIENT-Carol)
+[L= 19] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Carol
+[L= 22] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=21)
+[L= 23] SERVER         | RECV REGISTER request from CLIENT-Dave (carried ts=1)
+[L= 24] SERVER         | Registered Dave as P4 (CLIENT-Dave)
+[L= 25] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Dave
+[L= 26] SERVER         | QUIZ STARTED with 4 player(s)
+[L= 27] SERVER         | QUESTION 1 DISTRIBUTION opened (4 active players)
+[L= 28] SERVER         | SEND QUESTION 1 (distributed to Alice) to CLIENT-Alice
+[L= 29] SERVER         | SEND QUESTION 1 (distributed to Carol) to CLIENT-Carol
+[L= 30] SERVER         | RECV GET_QUESTION request from CLIENT-Dave (carried ts=27)
+[L= 31] SERVER         | SEND QUESTION 1 (distributed to Dave) to CLIENT-Dave
+[L= 32] SERVER         | SEND QUESTION 1 (distributed to Bob) to CLIENT-Bob
+[L= 33] SERVER         | RECV REGISTER request from CLIENT-RAW-TESTER (carried ts=6)
+[L= 34] SERVER         | Registration of 'Eve' REJECTED: quiz already started/finished
+[L= 35] SERVER         | SEND REGISTER [REJECTED] to CLIENT-RAW-TESTER
+[L= 38] SERVER         | RECV ANSWER for Q1 from Ghost from CLIENT-RAW-TESTER (carried ts=37)
+[L= 39] SERVER         | VALIDATION FAILED for P99: unknown player
+[L= 40] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-RAW-TESTER
+[L= 43] SERVER         | RECV ANSWER for Q1 from Alice from CLIENT-RAW-TESTER (carried ts=42)
+[L= 44] SERVER         | VALIDATION FAILED for Alice: process ID does not match registered player
+[L= 45] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-RAW-TESTER
+[L= 46] SERVER         | RECV ANSWER for Q1 from Bob from CLIENT-Bob (carried ts=35)
+[L= 47] SERVER         | Answer VALIDATED for Bob: B (correct)
+[L= 48] SERVER         | SCORE UPDATED for Bob -> 10
+[L= 49] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L= 50] SERVER         | RECV ANSWER for Q1 from Carol from CLIENT-Carol (carried ts=32)
+[L= 51] SERVER         | Answer VALIDATED for Carol: B (correct)
+[L= 52] SERVER         | SCORE UPDATED for Carol -> 10
+[L= 53] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L= 54] SERVER         | RECV ANSWER for Q1 from Dave from CLIENT-Dave (carried ts=34)
+[L= 55] SERVER         | Answer VALIDATED for Dave: B (correct)
+[L= 56] SERVER         | SCORE UPDATED for Dave -> 10
+[L= 57] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Dave
+[L= 58] SERVER         | RECV ANSWER for Q1 from Alice from CLIENT-Alice (carried ts=31)
+[L= 59] SERVER         | Answer VALIDATED for Alice: B (correct)
+[L= 60] SERVER         | SCORE UPDATED for Alice -> 10
+[L= 61] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L= 62] SERVER         | ROUND 1 CLOSED: 4 answer(s) collected
+[L= 63] SERVER         | QUESTION 2 DISTRIBUTION opened (4 active players)
+[L= 64] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=51)
+[L= 65] SERVER         | SEND QUESTION 2 (distributed to Bob) to CLIENT-Bob
+[L= 66] SERVER         | RECV LEAVE request from CLIENT-Dave (carried ts=59)
+[L= 67] SERVER         | Dave LEFT the quiz
+[L= 68] SERVER         | SEND LEAVE [ACCEPTED] to CLIENT-Dave
+[L= 69] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=63)
+[L= 70] SERVER         | SEND QUESTION 2 (distributed to Alice) to CLIENT-Alice
+[L= 73] SERVER         | RECV ROUND_RESULTS request for Q1 from CLIENT-Alice (carried ts=72)
+[L= 74] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L= 75] SERVER         | RECV ROUND_RESULTS request for Q1 from CLIENT-Bob (carried ts=67)
+[L= 76] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L= 78] SERVER         | RECV ANSWER for Q2 from Alice from CLIENT-Alice (carried ts=77)
+[L= 79] SERVER         | Answer VALIDATED for Alice: B (correct)
+[L= 80] SERVER         | SCORE UPDATED for Alice -> 20
+[L= 81] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L= 82] SERVER         | RECV ANSWER for Q2 from Bob from CLIENT-Bob (carried ts=79)
+[L= 83] SERVER         | Answer VALIDATED for Bob: B (correct)
+[L= 84] SERVER         | SCORE UPDATED for Bob -> 20
+[L= 85] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L= 88] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=87)
+[L= 89] SERVER         | RECV ANSWER for Q2 from Alice from CLIENT-Alice (carried ts=83)
+[L= 90] SERVER         | VALIDATION FAILED for Alice: duplicate answer for question 2
+[L= 91] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-Alice
+[L= 94] SERVER         | RECV ANSWER for Q99 from Alice from CLIENT-Alice (carried ts=93)
+[L= 95] SERVER         | VALIDATION FAILED for Alice: question 99 is not the open question (open: 2)
+[L= 96] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-Alice
+[L= 97] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=55)
+[L= 98] SERVER         | SEND QUESTION 2 (distributed to Carol) to CLIENT-Carol
+[L= 99] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=98)
+[L=101] SERVER         | RECV ROUND_RESULTS request for Q1 from CLIENT-Carol (carried ts=100)
+[L=102] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=106] SERVER         | RECV ANSWER for Q2 from Carol from CLIENT-Carol (carried ts=105)
+[L=107] SERVER         | Answer VALIDATED for Carol: B (correct)
+[L=108] SERVER         | SCORE UPDATED for Carol -> 20
+[L=109] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=110] SERVER         | ROUND 2 CLOSED: 3 answer(s) collected
+[L=111] SERVER         | QUESTION 3 DISTRIBUTION opened (3 active players)
+[L=112] SERVER         | SEND QUESTION 3 (distributed to Bob) to CLIENT-Bob
+[L=113] SERVER         | SEND QUESTION 3 (distributed to Alice) to CLIENT-Alice
+[L=116] SERVER         | RECV ROUND_RESULTS request for Q2 from CLIENT-Alice (carried ts=115)
+[L=117] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=121] SERVER         | RECV ANSWER for Q3 from Alice from CLIENT-Alice (carried ts=120)
+[L=122] SERVER         | Answer VALIDATED for Alice: A (correct)
+[L=123] SERVER         | SCORE UPDATED for Alice -> 30
+[L=124] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L=125] SERVER         | RECV ROUND_RESULTS request for Q2 from CLIENT-Bob (carried ts=114)
+[L=126] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=127] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=111)
+[L=128] SERVER         | SEND QUESTION 3 (distributed to Carol) to CLIENT-Carol
+[L=129] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=126)
+[L=131] SERVER         | RECV ROUND_RESULTS request for Q2 from CLIENT-Carol (carried ts=130)
+[L=132] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=136] SERVER         | RECV ANSWER for Q3 from Carol from CLIENT-Carol (carried ts=135)
+[L=137] SERVER         | Answer VALIDATED for Carol: A (correct)
+[L=138] SERVER         | SCORE UPDATED for Carol -> 30
+[L=139] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=140] SERVER         | RECV ANSWER for Q3 from Bob from CLIENT-Bob (carried ts=129)
+[L=141] SERVER         | VALIDATION FAILED for Bob: invalid option 'Z'
+[L=142] SERVER         | SEND ANSWER_RESULT [INVALID_FORMAT] to CLIENT-Bob
+[L=143] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=141)
+[L=146] SERVER         | RECV ANSWER for Q3 from Bob from CLIENT-Bob (carried ts=145)
+[L=147] SERVER         | Answer VALIDATED for Bob: A (correct)
+[L=148] SERVER         | SCORE UPDATED for Bob -> 30
+[L=149] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L=150] SERVER         | ROUND 3 CLOSED: 3 answer(s) collected
+[L=151] SERVER         | QUESTION 4 DISTRIBUTION opened (3 active players)
+[L=152] SERVER         | SEND QUESTION 4 (distributed to Alice) to CLIENT-Alice
+[L=153] SERVER         | SEND QUESTION 4 (distributed to Carol) to CLIENT-Carol
+[L=156] SERVER         | RECV ROUND_RESULTS request for Q3 from CLIENT-Carol (carried ts=155)
+[L=157] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=161] SERVER         | RECV ANSWER for Q4 from Carol from CLIENT-Carol (carried ts=160)
+[L=162] SERVER         | Answer VALIDATED for Carol: C (correct)
+[L=163] SERVER         | SCORE UPDATED for Carol -> 40
+[L=164] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=165] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=151)
+[L=166] SERVER         | SEND QUESTION 4 (distributed to Bob) to CLIENT-Bob
+[L=167] SERVER         | RECV ROUND_RESULTS request for Q3 from CLIENT-Alice (carried ts=154)
+[L=168] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=169] SERVER         | RECV ROUND_RESULTS request for Q3 from CLIENT-Bob (carried ts=168)
+[L=170] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=171] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=166)
+[L=172] SERVER         | RECV ANSWER for Q4 from Alice from CLIENT-Alice (carried ts=171)
+[L=173] SERVER         | Answer VALIDATED for Alice: C (correct)
+[L=174] SERVER         | SCORE UPDATED for Alice -> 40
+[L=175] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L=178] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=177)
+[L=179] SERVER         | RECV ANSWER for Q4 from Bob from CLIENT-Bob (carried ts=173)
+[L=180] SERVER         | Answer VALIDATED for Bob: A (incorrect)
+[L=181] SERVER         | SCORE UPDATED for Bob -> 30
+[L=182] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L=183] SERVER         | ROUND 4 CLOSED: 3 answer(s) collected
+[L=184] SERVER         | QUESTION 5 DISTRIBUTION opened (3 active players)
+[L=185] SERVER         | SEND QUESTION 5 (distributed to Carol) to CLIENT-Carol
+[L=186] SERVER         | SEND QUESTION 5 (distributed to Alice) to CLIENT-Alice
+[L=188] SERVER         | RECV ROUND_RESULTS request for Q4 from CLIENT-Carol (carried ts=187)
+[L=189] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=190] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=184)
+[L=191] SERVER         | SEND QUESTION 5 (distributed to Bob) to CLIENT-Bob
+[L=194] SERVER         | RECV ROUND_RESULTS request for Q4 from CLIENT-Bob (carried ts=193)
+[L=195] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=196] SERVER         | RECV ANSWER for Q5 from Carol from CLIENT-Carol (carried ts=192)
+[L=197] SERVER         | Answer VALIDATED for Carol: B (correct)
+[L=198] SERVER         | SCORE UPDATED for Carol -> 50
+[L=199] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=200] SERVER         | RECV ROUND_RESULTS request for Q4 from CLIENT-Alice (carried ts=188)
+[L=201] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=202] SERVER         | RECV ANSWER for Q5 from Bob from CLIENT-Bob (carried ts=198)
+[L=203] SERVER         | Answer VALIDATED for Bob: B (correct)
+[L=204] SERVER         | SCORE UPDATED for Bob -> 40
+[L=205] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L=206] SERVER         | RECV ANSWER for Q5 from Alice from CLIENT-Alice (carried ts=204)
+[L=207] SERVER         | Answer VALIDATED for Alice: B (correct)
+[L=208] SERVER         | SCORE UPDATED for Alice -> 50
+[L=209] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L=210] SERVER         | ROUND 5 CLOSED: 3 answer(s) collected
+[L=211] SERVER         | QUIZ FINISHED
+
+ROUND 1 RESULTS - What is the capital of India? (correct: B)
+Deterministic order = (Lamport submit timestamp, client process ID):
+  #1 Alice    CLIENT-Alice   L(submit)=31  L(server recv)=58  answer=B CORRECT
+  #2 Carol    CLIENT-Carol   L(submit)=32  L(server recv)=50  answer=B CORRECT
+  #3 Dave     CLIENT-Dave    L(submit)=34  L(server recv)=54  answer=B CORRECT
+  #4 Bob      CLIENT-Bob     L(submit)=35  L(server recv)=46  answer=B CORRECT
+Causal / concurrent analysis of submissions:
+  Bob || Carol  CONCURRENT : no message path in either direction (Carol had only seen server ts 29 <= 46); note L(Carol)=32 < L(Bob)=35 yet NOT causally ordered
+  Bob || Dave  CONCURRENT : no message path in either direction (Dave had only seen server ts 31 <= 46); note L(Dave)=34 < L(Bob)=35 yet NOT causally ordered
+  Bob || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 46); note L(Alice)=31 < L(Bob)=35 yet NOT causally ordered
+  Carol || Dave  CONCURRENT : no message path in either direction (Dave had only seen server ts 31 <= 50); note L(Carol)=32 < L(Dave)=34 yet NOT causally ordered
+  Carol || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 50); note L(Alice)=31 < L(Carol)=32 yet NOT causally ordered
+  Dave || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 54); note L(Alice)=31 < L(Dave)=34 yet NOT causally ordered
+
+ROUND 2 RESULTS - Which language runs on the Java Virtual Machine? (correct: B)
+Deterministic order = (Lamport submit timestamp, client process ID):
+  #1 Alice    CLIENT-Alice   L(submit)=77  L(server recv)=78  answer=B CORRECT
+  #2 Bob      CLIENT-Bob     L(submit)=79  L(server recv)=82  answer=B CORRECT
+  #3 Carol    CLIENT-Carol   L(submit)=105 L(server recv)=106 answer=B CORRECT
+  --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+Causal / concurrent analysis of submissions:
+  Alice || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 76 <= 78); note L(Alice)=77 < L(Bob)=79 yet NOT causally ordered
+  Alice -> Carol  CAUSAL     : L(Carol last seen server ts)=102 > L(server recv of Alice)=78 => message path Alice -> server -> Carol
+  Bob -> Carol  CAUSAL     : L(Carol last seen server ts)=102 > L(server recv of Bob)=82 => message path Bob -> server -> Carol
+
+ROUND 3 RESULTS - What does RMI stand for? (correct: A)
+Deterministic order = (Lamport submit timestamp, client process ID):
+  #1 Alice    CLIENT-Alice   L(submit)=120 L(server recv)=121 answer=A CORRECT
+  #2 Carol    CLIENT-Carol   L(submit)=135 L(server recv)=136 answer=A CORRECT
+  #3 Bob      CLIENT-Bob     L(submit)=145 L(server recv)=146 answer=A CORRECT
+  --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+Causal / concurrent analysis of submissions:
+  Alice -> Carol  CAUSAL     : L(Carol last seen server ts)=132 > L(server recv of Alice)=121 => message path Alice -> server -> Carol
+  Alice -> Bob  CAUSAL     : L(Bob last seen server ts)=142 > L(server recv of Alice)=121 => message path Alice -> server -> Bob
+  Carol -> Bob  CAUSAL     : L(Bob last seen server ts)=142 > L(server recv of Carol)=136 => message path Carol -> server -> Bob
+
+ROUND 4 RESULTS - Which data structure uses FIFO order? (correct: C)
+Deterministic order = (Lamport submit timestamp, client process ID):
+  #1 Carol    CLIENT-Carol   L(submit)=160 L(server recv)=161 answer=C CORRECT
+  #2 Alice    CLIENT-Alice   L(submit)=171 L(server recv)=172 answer=C CORRECT
+  #3 Bob      CLIENT-Bob     L(submit)=173 L(server recv)=179 answer=A wrong
+  --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+Causal / concurrent analysis of submissions:
+  Carol -> Alice  CAUSAL     : L(Alice last seen server ts)=168 > L(server recv of Carol)=161 => message path Carol -> server -> Alice
+  Carol -> Bob  CAUSAL     : L(Bob last seen server ts)=170 > L(server recv of Carol)=161 => message path Carol -> server -> Bob
+  Alice || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 170 <= 172); note L(Alice)=171 < L(Bob)=173 yet NOT causally ordered
+
+ROUND 5 RESULTS - Which keyword is used to inherit a class in Java? (correct: B)
+Deterministic order = (Lamport submit timestamp, client process ID):
+  #1 Carol    CLIENT-Carol   L(submit)=192 L(server recv)=196 answer=B CORRECT
+  #2 Bob      CLIENT-Bob     L(submit)=198 L(server recv)=202 answer=B CORRECT
+  #3 Alice    CLIENT-Alice   L(submit)=204 L(server recv)=206 answer=B CORRECT
+  --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+Causal / concurrent analysis of submissions:
+  Carol || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 195 <= 196); note L(Carol)=192 < L(Bob)=198 yet NOT causally ordered
+  Carol -> Alice  CAUSAL     : L(Alice last seen server ts)=201 > L(server recv of Carol)=196 => message path Carol -> server -> Alice
+  Bob || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 201 <= 202); note L(Bob)=198 < L(Alice)=204 yet NOT causally ordered
+
+LEADERBOARD (score desc, then player ID)
+  1. Alice    (P1) - 50 points
+  2. Carol    (P3) - 50 points
+  3. Bob      (P2) - 40 points
+  4. Dave     (P4) - 10 points  [left]

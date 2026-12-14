@@ -1,0 +1,41 @@
+[L=  1] CLIENT-Carol   | SEND REGISTER request
+[L= 20] CLIENT-Carol   | RECV REGISTER response from SERVER (carried ts=19)
+[L= 21] CLIENT-Carol   | SEND GET_QUESTION request
+[L= 30] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=29)
+[L= 31] CLIENT-Carol   | Answer selected for Q1: B
+[L= 32] CLIENT-Carol   | SEND ANSWER SUBMIT Q1 = B
+[L= 58] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=57)
+[L= 59] CLIENT-Carol   | SEND GET_QUESTION request
+[L= 91] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=90)
+[L= 92] CLIENT-Carol   | SEND ROUND_RESULTS request Q1
+[L= 96] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=95)
+[L= 97] CLIENT-Carol   | Answer selected for Q2: B
+[L= 98] CLIENT-Carol   | SEND ANSWER SUBMIT Q2 = B
+[L=103] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=102)
+[L=104] CLIENT-Carol   | SEND GET_QUESTION request
+[L=112] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=111)
+[L=113] CLIENT-Carol   | SEND ROUND_RESULTS request Q2
+[L=116] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=115)
+[L=117] CLIENT-Carol   | Answer selected for Q3: A
+[L=118] CLIENT-Carol   | SEND ANSWER SUBMIT Q3 = A
+[L=127] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=126)
+[L=128] CLIENT-Carol   | SEND GET_QUESTION request
+[L=135] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=134)
+[L=136] CLIENT-Carol   | SEND ROUND_RESULTS request Q3
+[L=141] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=140)
+[L=142] CLIENT-Carol   | Answer selected for Q4: C
+[L=143] CLIENT-Carol   | SEND ANSWER SUBMIT Q4 = C
+[L=149] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=148)
+[L=150] CLIENT-Carol   | SEND GET_QUESTION request
+[L=161] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=160)
+[L=162] CLIENT-Carol   | SEND ROUND_RESULTS request Q4
+[L=165] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=164)
+[L=166] CLIENT-Carol   | Answer selected for Q5: B
+[L=167] CLIENT-Carol   | SEND ANSWER SUBMIT Q5 = B
+[L=175] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=174)
+[L=176] CLIENT-Carol   | SEND GET_QUESTION request
+[L=189] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=188)
+[L=190] CLIENT-Carol   | SEND ROUND_RESULTS request Q5
+[L=193] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=192)
+[L=194] CLIENT-Carol   | SEND LEADERBOARD request
+[L=203] CLIENT-Carol   | RECV LEADERBOARD response from SERVER (carried ts=202)

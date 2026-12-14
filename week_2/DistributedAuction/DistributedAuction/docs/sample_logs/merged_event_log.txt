@@ -1,0 +1,158 @@
+MERGED EVENT LOG OF ALL PROCESSES (sorted by Lamport ts, then process ID)
+Equal timestamps on different processes = concurrent events.
+
+[L=  1] CLIENT-Alice   | SEND REGISTER request
+[L=  1] CLIENT-Bob     | SEND REGISTER request
+[L=  1] CLIENT-Carol   | SEND REGISTER request
+[L=  1] CLIENT-Dave    | SEND REGISTER request
+[L=  1] SERVER         | Auction opened for 'Vintage Laptop', starting price 100
+[L=  2] SERVER         | RECV REGISTER request from CLIENT-RAW-TESTER (carried ts=1)
+[L=  3] SERVER         | Registration of '  ' REJECTED: name cannot be empty
+[L=  4] SERVER         | SEND REGISTER [REJECTED] to CLIENT-RAW-TESTER
+[L=  5] SERVER         | RECV REGISTER request from CLIENT-Alice (carried ts=1)
+[L=  6] SERVER         | Registered Alice as B1 (CLIENT-Alice)
+[L=  7] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Alice
+[L=  8] CLIENT-Alice   | RECV REGISTER response from SERVER (carried ts=7)
+[L=  8] SERVER         | RECV REGISTER request from CLIENT-Bob (carried ts=1)
+[L=  9] CLIENT-Alice   | Bid decided: 120
+[L=  9] SERVER         | Registered Bob as B2 (CLIENT-Bob)
+[L= 10] CLIENT-Alice   | SEND BID 120
+[L= 10] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Bob
+[L= 11] CLIENT-Bob     | RECV REGISTER response from SERVER (carried ts=10)
+[L= 11] SERVER         | RECV REGISTER request from CLIENT-Carol (carried ts=1)
+[L= 12] SERVER         | Registered Carol as B3 (CLIENT-Carol)
+[L= 13] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Carol
+[L= 14] CLIENT-Carol   | RECV REGISTER response from SERVER (carried ts=13)
+[L= 14] SERVER         | RECV REGISTER request from CLIENT-Dave (carried ts=1)
+[L= 15] SERVER         | Registered Dave as B4 (CLIENT-Dave)
+[L= 16] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Dave
+[L= 17] CLIENT-Dave    | RECV REGISTER response from SERVER (carried ts=16)
+[L= 17] SERVER         | RECV REGISTER request from CLIENT-RAW-TESTER (carried ts=6)
+[L= 18] SERVER         | Registration of 'alice' REJECTED: name already taken
+[L= 19] SERVER         | SEND REGISTER [REJECTED] to CLIENT-RAW-TESTER
+[L= 20] SERVER         | RECV BID 120 from Alice from CLIENT-Alice (carried ts=10)
+[L= 21] SERVER         | BID VALIDATED (#1 Alice 120)
+[L= 22] SERVER         | HIGHEST BID UPDATED -> 120 by Alice (new highest bid)
+[L= 23] SERVER         | SEND BID_RESULT [ACCEPTED] to CLIENT-Alice
+[L= 24] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Alice
+[L= 25] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=24)
+[L= 25] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Bob
+[L= 26] CLIENT-Alice   | RECV BID_RESULT from SERVER (carried ts=23)
+[L= 26] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=25)
+[L= 26] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Carol
+[L= 27] CLIENT-Bob     | Bid decided: 150
+[L= 27] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=26)
+[L= 27] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Dave
+[L= 28] CLIENT-Bob     | SEND BID 150
+[L= 28] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=27)
+[L= 29] SERVER         | RECV BID 150 from Bob from CLIENT-Bob (carried ts=28)
+[L= 30] SERVER         | BID VALIDATED (#2 Bob 150)
+[L= 31] SERVER         | HIGHEST BID UPDATED -> 150 by Bob (new highest bid)
+[L= 32] SERVER         | SEND BID_RESULT [ACCEPTED] to CLIENT-Bob
+[L= 33] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Alice
+[L= 34] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=33)
+[L= 34] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Bob
+[L= 35] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=34)
+[L= 35] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Carol
+[L= 36] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=32)
+[L= 36] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=35)
+[L= 36] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Dave
+[L= 37] CLIENT-Carol   | Bid decided: 200
+[L= 37] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=36)
+[L= 38] CLIENT-Carol   | SEND BID 200
+[L= 38] CLIENT-Dave    | Bid decided: 180
+[L= 39] CLIENT-Dave    | SEND BID 180
+[L= 39] SERVER         | RECV BID 200 from Carol from CLIENT-Carol (carried ts=38)
+[L= 40] SERVER         | BID VALIDATED (#3 Carol 200)
+[L= 41] SERVER         | HIGHEST BID UPDATED -> 200 by Carol (new highest bid)
+[L= 42] SERVER         | SEND BID_RESULT [ACCEPTED] to CLIENT-Carol
+[L= 43] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Alice
+[L= 44] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=43)
+[L= 44] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Bob
+[L= 45] CLIENT-Alice   | Bid decided: 250
+[L= 45] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=44)
+[L= 45] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Carol
+[L= 46] CLIENT-Alice   | SEND BID 250
+[L= 46] CLIENT-Bob     | Bid decided: 250
+[L= 46] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=45)
+[L= 46] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Dave
+[L= 47] CLIENT-Bob     | SEND BID 250
+[L= 47] CLIENT-Carol   | RECV BID_RESULT from SERVER (carried ts=42)
+[L= 47] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=46)
+[L= 47] SERVER         | RECV BID 180 from Dave from CLIENT-Dave (carried ts=39)
+[L= 48] SERVER         | BID VALIDATION FAILED (#4 Dave 180): outbid by a CONCURRENT bid: Carol 200 (no message path between the two bids)
+[L= 49] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Dave
+[L= 50] CLIENT-Dave    | RECV BID_RESULT from SERVER (carried ts=49)
+[L= 50] SERVER         | RECV BID 250 from Alice from CLIENT-Alice (carried ts=46)
+[L= 51] SERVER         | BID VALIDATED (#5 Alice 250)
+[L= 52] SERVER         | HIGHEST BID UPDATED -> 250 by Alice (new highest bid)
+[L= 53] SERVER         | SEND BID_RESULT [ACCEPTED] to CLIENT-Alice
+[L= 54] CLIENT-Alice   | RECV BID_RESULT from SERVER (carried ts=53)
+[L= 54] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Alice
+[L= 55] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=54)
+[L= 55] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Bob
+[L= 56] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Carol
+[L= 57] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=56)
+[L= 57] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Dave
+[L= 58] CLIENT-Carol   | Bid decided: 50
+[L= 58] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=57)
+[L= 58] SERVER         | RECV BID 250 from Bob from CLIENT-Bob (carried ts=47)
+[L= 59] CLIENT-Carol   | SEND BID 50
+[L= 59] CLIENT-Dave    | Bid decided: 240
+[L= 59] SERVER         | BID VALIDATION FAILED (#6 Bob 250): lost tie-break against Alice (same amount 250; L(submit) 47 vs 46, ties by process ID)
+[L= 60] CLIENT-Dave    | SEND BID 240
+[L= 60] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Bob
+[L= 61] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=60)
+[L= 61] SERVER         | RECV BID 240 from Dave from CLIENT-Dave (carried ts=60)
+[L= 62] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=55)
+[L= 62] SERVER         | BID VALIDATION FAILED (#7 Dave 240): bid too low: not above current highest 250 by Alice (bidder had already seen server state after that bid)
+[L= 63] CLIENT-Bob     | Bid decided: -5
+[L= 63] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Dave
+[L= 64] CLIENT-Bob     | SEND BID -5
+[L= 64] CLIENT-Dave    | RECV BID_RESULT from SERVER (carried ts=63)
+[L= 65] CLIENT-Dave    | SEND LEAVE request
+[L= 65] SERVER         | RECV BID -5 from Bob from CLIENT-Bob (carried ts=64)
+[L= 66] SERVER         | BID VALIDATION FAILED (#8 Bob -5): bid must be positive
+[L= 67] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Bob
+[L= 68] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=67)
+[L= 68] SERVER         | RECV BID 50 from Carol from CLIENT-Carol (carried ts=59)
+[L= 69] CLIENT-Bob     | Bid decided: 300
+[L= 69] SERVER         | BID VALIDATION FAILED (#9 Carol 50): bid 50 is below the starting price 100
+[L= 70] CLIENT-Bob     | SEND BID 300
+[L= 70] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Carol
+[L= 71] CLIENT-Carol   | RECV BID_RESULT from SERVER (carried ts=70)
+[L= 71] SERVER         | RECV BID 900 from Ghost from CLIENT-RAW-TESTER (carried ts=21)
+[L= 72] SERVER         | BID VALIDATION FAILED (#10 Ghost 900): unknown bidder
+[L= 73] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-RAW-TESTER
+[L= 76] SERVER         | RECV BID 900 from Alice from CLIENT-RAW-TESTER (carried ts=75)
+[L= 77] SERVER         | BID VALIDATION FAILED (#11 Alice 900): process ID does not match registered bidder
+[L= 78] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-RAW-TESTER
+[L= 79] SERVER         | RECV LEAVE request from CLIENT-Dave (carried ts=65)
+[L= 80] SERVER         | Dave LEFT the auction (earlier bids remain binding)
+[L= 81] SERVER         | SEND LEAVE [ACCEPTED] to CLIENT-Dave
+[L= 82] CLIENT-Dave    | RECV LEAVE response from SERVER (carried ts=81)
+[L= 82] SERVER         | RECV BID 300 from Bob from CLIENT-Bob (carried ts=70)
+[L= 83] SERVER         | BID VALIDATED (#12 Bob 300)
+[L= 84] SERVER         | HIGHEST BID UPDATED -> 300 by Bob (new highest bid)
+[L= 85] SERVER         | SEND BID_RESULT [ACCEPTED] to CLIENT-Bob
+[L= 86] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Alice
+[L= 87] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=86)
+[L= 87] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Bob
+[L= 88] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=87)
+[L= 88] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Carol
+[L= 89] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=85)
+[L= 89] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=88)
+[L= 89] SERVER         | AUCTION CLOSED
+[L= 90] SERVER         | WINNER IDENTIFIED: WINNER: Bob with 300
+[L= 91] SERVER         | SEND AUCTION_CLOSED broadcast to CLIENT-Alice
+[L= 92] CLIENT-Alice   | RECV AUCTION_CLOSED from SERVER (carried ts=91)
+[L= 92] SERVER         | SEND AUCTION_CLOSED broadcast to CLIENT-Bob
+[L= 93] CLIENT-Bob     | RECV AUCTION_CLOSED from SERVER (carried ts=92)
+[L= 93] SERVER         | SEND AUCTION_CLOSED broadcast to CLIENT-Carol
+[L= 94] CLIENT-Carol   | RECV AUCTION_CLOSED from SERVER (carried ts=93)
+[L= 95] CLIENT-Carol   | Bid decided: 400
+[L= 96] CLIENT-Carol   | SEND BID 400
+[L= 97] SERVER         | RECV BID 400 from Carol from CLIENT-Carol (carried ts=96)
+[L= 98] SERVER         | BID VALIDATION FAILED (#13 Carol 400): auction is closed
+[L= 99] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Carol
+[L=100] CLIENT-Carol   | RECV BID_RESULT from SERVER (carried ts=99)

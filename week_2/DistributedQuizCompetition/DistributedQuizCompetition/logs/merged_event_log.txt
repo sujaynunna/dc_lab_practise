@@ -1,0 +1,329 @@
+MERGED EVENT LOG OF ALL PROCESSES (sorted by Lamport ts, then process ID)
+Equal timestamps on different processes = concurrent events.
+
+[L=  1] CLIENT-Alice   | SEND REGISTER request
+[L=  1] CLIENT-Bob     | SEND REGISTER request
+[L=  1] CLIENT-Carol   | SEND REGISTER request
+[L=  1] CLIENT-Dave    | SEND REGISTER request
+[L=  1] SERVER         | Quiz server initialised (lobby open)
+[L=  2] SERVER         | RECV REGISTER request from CLIENT-RAW-TESTER (carried ts=1)
+[L=  3] SERVER         | Registration of '  ' REJECTED: name cannot be empty
+[L=  4] SERVER         | SEND REGISTER [REJECTED] to CLIENT-RAW-TESTER
+[L=  5] SERVER         | RECV REGISTER request from CLIENT-Alice (carried ts=1)
+[L=  6] SERVER         | Registered Alice as P1 (CLIENT-Alice)
+[L=  7] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Alice
+[L=  8] CLIENT-Alice   | RECV REGISTER response from SERVER (carried ts=7)
+[L=  9] CLIENT-Alice   | SEND GET_QUESTION request
+[L= 10] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=9)
+[L= 11] SERVER         | RECV REGISTER request from CLIENT-Bob (carried ts=1)
+[L= 12] SERVER         | Registered Bob as P2 (CLIENT-Bob)
+[L= 13] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Bob
+[L= 14] CLIENT-Bob     | RECV REGISTER response from SERVER (carried ts=13)
+[L= 15] CLIENT-Bob     | SEND GET_QUESTION request
+[L= 16] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=15)
+[L= 17] SERVER         | RECV REGISTER request from CLIENT-Carol (carried ts=1)
+[L= 18] SERVER         | Registered Carol as P3 (CLIENT-Carol)
+[L= 19] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Carol
+[L= 20] CLIENT-Carol   | RECV REGISTER response from SERVER (carried ts=19)
+[L= 21] CLIENT-Carol   | SEND GET_QUESTION request
+[L= 22] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=21)
+[L= 23] SERVER         | RECV REGISTER request from CLIENT-Dave (carried ts=1)
+[L= 24] SERVER         | Registered Dave as P4 (CLIENT-Dave)
+[L= 25] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Dave
+[L= 26] CLIENT-Dave    | RECV REGISTER response from SERVER (carried ts=25)
+[L= 26] SERVER         | QUIZ STARTED with 4 player(s)
+[L= 27] CLIENT-Dave    | SEND GET_QUESTION request
+[L= 27] SERVER         | QUESTION 1 DISTRIBUTION opened (4 active players)
+[L= 28] SERVER         | SEND QUESTION 1 (distributed to Alice) to CLIENT-Alice
+[L= 29] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=28)
+[L= 29] SERVER         | SEND QUESTION 1 (distributed to Carol) to CLIENT-Carol
+[L= 30] CLIENT-Alice   | Answer selected for Q1: B
+[L= 30] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=29)
+[L= 30] SERVER         | SEND QUESTION 1 (distributed to Bob) to CLIENT-Bob
+[L= 31] CLIENT-Alice   | SEND ANSWER SUBMIT Q1 = B
+[L= 31] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=30)
+[L= 31] CLIENT-Carol   | Answer selected for Q1: B
+[L= 31] SERVER         | RECV GET_QUESTION request from CLIENT-Dave (carried ts=27)
+[L= 32] CLIENT-Bob     | Answer selected for Q1: B
+[L= 32] CLIENT-Carol   | SEND ANSWER SUBMIT Q1 = B
+[L= 32] SERVER         | SEND QUESTION 1 (distributed to Dave) to CLIENT-Dave
+[L= 33] CLIENT-Bob     | SEND ANSWER SUBMIT Q1 = B
+[L= 33] CLIENT-Dave    | RECV QUESTION message from SERVER (carried ts=32)
+[L= 33] SERVER         | RECV REGISTER request from CLIENT-RAW-TESTER (carried ts=6)
+[L= 34] CLIENT-Dave    | Answer selected for Q1: B
+[L= 34] SERVER         | Registration of 'Eve' REJECTED: quiz already started/finished
+[L= 35] CLIENT-Dave    | SEND ANSWER SUBMIT Q1 = B
+[L= 35] SERVER         | SEND REGISTER [REJECTED] to CLIENT-RAW-TESTER
+[L= 38] SERVER         | RECV ANSWER for Q1 from Ghost from CLIENT-RAW-TESTER (carried ts=37)
+[L= 39] SERVER         | VALIDATION FAILED for P99: unknown player
+[L= 40] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-RAW-TESTER
+[L= 43] SERVER         | RECV ANSWER for Q1 from Alice from CLIENT-RAW-TESTER (carried ts=42)
+[L= 44] SERVER         | VALIDATION FAILED for Alice: process ID does not match registered player
+[L= 45] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-RAW-TESTER
+[L= 46] SERVER         | RECV ANSWER for Q1 from Alice from CLIENT-Alice (carried ts=31)
+[L= 47] SERVER         | Answer VALIDATED for Alice: B (correct)
+[L= 48] SERVER         | SCORE UPDATED for Alice -> 10
+[L= 49] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L= 50] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=49)
+[L= 50] SERVER         | RECV ANSWER for Q1 from Bob from CLIENT-Bob (carried ts=33)
+[L= 51] CLIENT-Alice   | SEND GET_QUESTION request
+[L= 51] SERVER         | Answer VALIDATED for Bob: B (correct)
+[L= 52] SERVER         | SCORE UPDATED for Bob -> 10
+[L= 53] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L= 54] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=53)
+[L= 54] SERVER         | RECV ANSWER for Q1 from Carol from CLIENT-Carol (carried ts=32)
+[L= 55] CLIENT-Bob     | SEND GET_QUESTION request
+[L= 55] SERVER         | Answer VALIDATED for Carol: B (correct)
+[L= 56] SERVER         | SCORE UPDATED for Carol -> 10
+[L= 57] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L= 58] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=57)
+[L= 58] SERVER         | RECV ANSWER for Q1 from Dave from CLIENT-Dave (carried ts=35)
+[L= 59] CLIENT-Carol   | SEND GET_QUESTION request
+[L= 59] SERVER         | Answer VALIDATED for Dave: B (correct)
+[L= 60] SERVER         | SCORE UPDATED for Dave -> 10
+[L= 61] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Dave
+[L= 62] CLIENT-Dave    | RECV ANSWER_RESULT from SERVER (carried ts=61)
+[L= 62] SERVER         | ROUND 1 CLOSED: 4 answer(s) collected
+[L= 63] CLIENT-Dave    | SEND LEAVE request
+[L= 63] SERVER         | QUESTION 2 DISTRIBUTION opened (4 active players)
+[L= 64] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=55)
+[L= 65] SERVER         | SEND QUESTION 2 (distributed to Bob) to CLIENT-Bob
+[L= 66] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=65)
+[L= 66] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=51)
+[L= 67] CLIENT-Bob     | SEND ROUND_RESULTS request Q1
+[L= 67] SERVER         | SEND QUESTION 2 (distributed to Alice) to CLIENT-Alice
+[L= 68] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=67)
+[L= 68] SERVER         | RECV LEAVE request from CLIENT-Dave (carried ts=63)
+[L= 69] CLIENT-Alice   | SEND ROUND_RESULTS request Q1
+[L= 69] SERVER         | Dave LEFT the quiz
+[L= 70] SERVER         | SEND LEAVE [ACCEPTED] to CLIENT-Dave
+[L= 71] CLIENT-Dave    | RECV LEAVE response from SERVER (carried ts=70)
+[L= 71] SERVER         | RECV ROUND_RESULTS request for Q1 from CLIENT-Bob (carried ts=67)
+[L= 72] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L= 73] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=72)
+[L= 73] SERVER         | RECV ROUND_RESULTS request for Q1 from CLIENT-Alice (carried ts=69)
+[L= 74] CLIENT-Bob     | Answer selected for Q2: B
+[L= 74] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L= 75] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=74)
+[L= 75] CLIENT-Bob     | SEND ANSWER SUBMIT Q2 = B
+[L= 76] CLIENT-Alice   | Answer selected for Q2: B
+[L= 76] SERVER         | RECV ANSWER for Q2 from Bob from CLIENT-Bob (carried ts=75)
+[L= 77] CLIENT-Alice   | SEND ANSWER SUBMIT Q2 = B
+[L= 77] SERVER         | Answer VALIDATED for Bob: B (correct)
+[L= 78] SERVER         | SCORE UPDATED for Bob -> 20
+[L= 79] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L= 80] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=79)
+[L= 80] SERVER         | RECV ANSWER for Q2 from Alice from CLIENT-Alice (carried ts=77)
+[L= 81] CLIENT-Bob     | SEND GET_QUESTION request
+[L= 81] SERVER         | Answer VALIDATED for Alice: B (correct)
+[L= 82] SERVER         | SCORE UPDATED for Alice -> 20
+[L= 83] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L= 84] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=83)
+[L= 84] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=81)
+[L= 85] CLIENT-Alice   | SEND ANSWER SUBMIT Q2 = B
+[L= 86] SERVER         | RECV ANSWER for Q2 from Alice from CLIENT-Alice (carried ts=85)
+[L= 87] SERVER         | VALIDATION FAILED for Alice: duplicate answer for question 2
+[L= 88] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-Alice
+[L= 89] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=88)
+[L= 89] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=59)
+[L= 90] CLIENT-Alice   | SEND ANSWER SUBMIT Q99 = A
+[L= 90] SERVER         | SEND QUESTION 2 (distributed to Carol) to CLIENT-Carol
+[L= 91] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=90)
+[L= 91] SERVER         | RECV ANSWER for Q99 from Alice from CLIENT-Alice (carried ts=90)
+[L= 92] CLIENT-Carol   | SEND ROUND_RESULTS request Q1
+[L= 92] SERVER         | VALIDATION FAILED for Alice: question 99 is not the open question (open: 2)
+[L= 93] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-Alice
+[L= 94] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=93)
+[L= 94] SERVER         | RECV ROUND_RESULTS request for Q1 from CLIENT-Carol (carried ts=92)
+[L= 95] CLIENT-Alice   | SEND GET_QUESTION request
+[L= 95] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L= 96] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=95)
+[L= 96] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=95)
+[L= 97] CLIENT-Carol   | Answer selected for Q2: B
+[L= 98] CLIENT-Carol   | SEND ANSWER SUBMIT Q2 = B
+[L= 99] SERVER         | RECV ANSWER for Q2 from Carol from CLIENT-Carol (carried ts=98)
+[L=100] SERVER         | Answer VALIDATED for Carol: B (correct)
+[L=101] SERVER         | SCORE UPDATED for Carol -> 20
+[L=102] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=103] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=102)
+[L=103] SERVER         | ROUND 2 CLOSED: 3 answer(s) collected
+[L=104] CLIENT-Carol   | SEND GET_QUESTION request
+[L=104] SERVER         | QUESTION 3 DISTRIBUTION opened (3 active players)
+[L=105] SERVER         | SEND QUESTION 3 (distributed to Bob) to CLIENT-Bob
+[L=106] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=105)
+[L=106] SERVER         | SEND QUESTION 3 (distributed to Alice) to CLIENT-Alice
+[L=107] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=106)
+[L=107] CLIENT-Bob     | SEND ROUND_RESULTS request Q2
+[L=108] CLIENT-Alice   | SEND ROUND_RESULTS request Q2
+[L=108] SERVER         | RECV ROUND_RESULTS request for Q2 from CLIENT-Bob (carried ts=107)
+[L=109] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=110] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=109)
+[L=110] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=104)
+[L=111] CLIENT-Bob     | Answer selected for Q3: Z
+[L=111] SERVER         | SEND QUESTION 3 (distributed to Carol) to CLIENT-Carol
+[L=112] CLIENT-Bob     | SEND ANSWER SUBMIT Q3 = Z
+[L=112] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=111)
+[L=112] SERVER         | RECV ROUND_RESULTS request for Q2 from CLIENT-Alice (carried ts=108)
+[L=113] CLIENT-Carol   | SEND ROUND_RESULTS request Q2
+[L=113] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=114] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=113)
+[L=114] SERVER         | RECV ROUND_RESULTS request for Q2 from CLIENT-Carol (carried ts=113)
+[L=115] CLIENT-Alice   | Answer selected for Q3: A
+[L=115] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=116] CLIENT-Alice   | SEND ANSWER SUBMIT Q3 = A
+[L=116] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=115)
+[L=116] SERVER         | RECV ANSWER for Q3 from Bob from CLIENT-Bob (carried ts=112)
+[L=117] CLIENT-Carol   | Answer selected for Q3: A
+[L=117] SERVER         | VALIDATION FAILED for Bob: invalid option 'Z'
+[L=118] CLIENT-Carol   | SEND ANSWER SUBMIT Q3 = A
+[L=118] SERVER         | SEND ANSWER_RESULT [INVALID_FORMAT] to CLIENT-Bob
+[L=119] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=118)
+[L=119] SERVER         | RECV ANSWER for Q3 from Alice from CLIENT-Alice (carried ts=116)
+[L=120] CLIENT-Bob     | Answer selected for Q3: A
+[L=120] SERVER         | Answer VALIDATED for Alice: A (correct)
+[L=121] CLIENT-Bob     | SEND ANSWER SUBMIT Q3 = A
+[L=121] SERVER         | SCORE UPDATED for Alice -> 30
+[L=122] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L=123] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=122)
+[L=123] SERVER         | RECV ANSWER for Q3 from Carol from CLIENT-Carol (carried ts=118)
+[L=124] CLIENT-Alice   | SEND GET_QUESTION request
+[L=124] SERVER         | Answer VALIDATED for Carol: A (correct)
+[L=125] SERVER         | SCORE UPDATED for Carol -> 30
+[L=126] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=127] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=126)
+[L=127] SERVER         | RECV ANSWER for Q3 from Bob from CLIENT-Bob (carried ts=121)
+[L=128] CLIENT-Carol   | SEND GET_QUESTION request
+[L=128] SERVER         | Answer VALIDATED for Bob: A (correct)
+[L=129] SERVER         | SCORE UPDATED for Bob -> 30
+[L=130] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L=131] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=130)
+[L=131] SERVER         | ROUND 3 CLOSED: 3 answer(s) collected
+[L=132] CLIENT-Bob     | SEND GET_QUESTION request
+[L=132] SERVER         | QUESTION 4 DISTRIBUTION opened (3 active players)
+[L=133] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=128)
+[L=134] SERVER         | SEND QUESTION 4 (distributed to Carol) to CLIENT-Carol
+[L=135] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=134)
+[L=135] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=124)
+[L=136] CLIENT-Carol   | SEND ROUND_RESULTS request Q3
+[L=136] SERVER         | SEND QUESTION 4 (distributed to Alice) to CLIENT-Alice
+[L=137] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=136)
+[L=137] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=132)
+[L=138] CLIENT-Alice   | SEND ROUND_RESULTS request Q3
+[L=138] SERVER         | SEND QUESTION 4 (distributed to Bob) to CLIENT-Bob
+[L=139] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=138)
+[L=139] SERVER         | RECV ROUND_RESULTS request for Q3 from CLIENT-Carol (carried ts=136)
+[L=140] CLIENT-Bob     | SEND ROUND_RESULTS request Q3
+[L=140] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=141] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=140)
+[L=141] SERVER         | RECV ROUND_RESULTS request for Q3 from CLIENT-Alice (carried ts=138)
+[L=142] CLIENT-Carol   | Answer selected for Q4: C
+[L=142] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=143] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=142)
+[L=143] CLIENT-Carol   | SEND ANSWER SUBMIT Q4 = C
+[L=143] SERVER         | RECV ROUND_RESULTS request for Q3 from CLIENT-Bob (carried ts=140)
+[L=144] CLIENT-Alice   | Answer selected for Q4: C
+[L=144] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=145] CLIENT-Alice   | SEND ANSWER SUBMIT Q4 = C
+[L=145] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=144)
+[L=145] SERVER         | RECV ANSWER for Q4 from Carol from CLIENT-Carol (carried ts=143)
+[L=146] CLIENT-Bob     | Answer selected for Q4: A
+[L=146] SERVER         | Answer VALIDATED for Carol: C (correct)
+[L=147] CLIENT-Bob     | SEND ANSWER SUBMIT Q4 = A
+[L=147] SERVER         | SCORE UPDATED for Carol -> 40
+[L=148] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=149] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=148)
+[L=149] SERVER         | RECV ANSWER for Q4 from Alice from CLIENT-Alice (carried ts=145)
+[L=150] CLIENT-Carol   | SEND GET_QUESTION request
+[L=150] SERVER         | Answer VALIDATED for Alice: C (correct)
+[L=151] SERVER         | SCORE UPDATED for Alice -> 40
+[L=152] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L=153] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=152)
+[L=153] SERVER         | RECV ANSWER for Q4 from Bob from CLIENT-Bob (carried ts=147)
+[L=154] CLIENT-Alice   | SEND GET_QUESTION request
+[L=154] SERVER         | Answer VALIDATED for Bob: A (incorrect)
+[L=155] SERVER         | SCORE UPDATED for Bob -> 30
+[L=156] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L=157] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=156)
+[L=157] SERVER         | ROUND 4 CLOSED: 3 answer(s) collected
+[L=158] CLIENT-Bob     | SEND GET_QUESTION request
+[L=158] SERVER         | QUESTION 5 DISTRIBUTION opened (3 active players)
+[L=159] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=150)
+[L=160] SERVER         | SEND QUESTION 5 (distributed to Carol) to CLIENT-Carol
+[L=161] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=160)
+[L=161] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=154)
+[L=162] CLIENT-Carol   | SEND ROUND_RESULTS request Q4
+[L=162] SERVER         | SEND QUESTION 5 (distributed to Alice) to CLIENT-Alice
+[L=163] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=162)
+[L=163] SERVER         | RECV ROUND_RESULTS request for Q4 from CLIENT-Carol (carried ts=162)
+[L=164] CLIENT-Alice   | SEND ROUND_RESULTS request Q4
+[L=164] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=165] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=164)
+[L=165] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=158)
+[L=166] CLIENT-Carol   | Answer selected for Q5: B
+[L=166] SERVER         | SEND QUESTION 5 (distributed to Bob) to CLIENT-Bob
+[L=167] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=166)
+[L=167] CLIENT-Carol   | SEND ANSWER SUBMIT Q5 = B
+[L=167] SERVER         | RECV ROUND_RESULTS request for Q4 from CLIENT-Alice (carried ts=164)
+[L=168] CLIENT-Bob     | SEND ROUND_RESULTS request Q4
+[L=168] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=169] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=168)
+[L=169] SERVER         | RECV ROUND_RESULTS request for Q4 from CLIENT-Bob (carried ts=168)
+[L=170] CLIENT-Alice   | Answer selected for Q5: B
+[L=170] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=171] CLIENT-Alice   | SEND ANSWER SUBMIT Q5 = B
+[L=171] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=170)
+[L=171] SERVER         | RECV ANSWER for Q5 from Carol from CLIENT-Carol (carried ts=167)
+[L=172] CLIENT-Bob     | Answer selected for Q5: B
+[L=172] SERVER         | Answer VALIDATED for Carol: B (correct)
+[L=173] CLIENT-Bob     | SEND ANSWER SUBMIT Q5 = B
+[L=173] SERVER         | SCORE UPDATED for Carol -> 50
+[L=174] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=175] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=174)
+[L=175] SERVER         | RECV ANSWER for Q5 from Alice from CLIENT-Alice (carried ts=171)
+[L=176] CLIENT-Carol   | SEND GET_QUESTION request
+[L=176] SERVER         | Answer VALIDATED for Alice: B (correct)
+[L=177] SERVER         | SCORE UPDATED for Alice -> 50
+[L=178] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L=179] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=178)
+[L=179] SERVER         | RECV ANSWER for Q5 from Bob from CLIENT-Bob (carried ts=173)
+[L=180] CLIENT-Alice   | SEND GET_QUESTION request
+[L=180] SERVER         | Answer VALIDATED for Bob: B (correct)
+[L=181] SERVER         | SCORE UPDATED for Bob -> 40
+[L=182] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L=183] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=182)
+[L=183] SERVER         | ROUND 5 CLOSED: 3 answer(s) collected
+[L=184] CLIENT-Bob     | SEND GET_QUESTION request
+[L=184] SERVER         | QUIZ FINISHED
+[L=185] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=180)
+[L=186] SERVER         | SEND QUESTION [ACCEPTED] to CLIENT-Alice
+[L=187] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=186)
+[L=187] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=176)
+[L=188] CLIENT-Alice   | SEND ROUND_RESULTS request Q5
+[L=188] SERVER         | SEND QUESTION [ACCEPTED] to CLIENT-Carol
+[L=189] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=188)
+[L=189] SERVER         | RECV ROUND_RESULTS request for Q5 from CLIENT-Alice (carried ts=188)
+[L=190] CLIENT-Carol   | SEND ROUND_RESULTS request Q5
+[L=190] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=191] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=190)
+[L=191] SERVER         | RECV ROUND_RESULTS request for Q5 from CLIENT-Carol (carried ts=190)
+[L=192] CLIENT-Alice   | SEND LEADERBOARD request
+[L=192] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=193] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=192)
+[L=193] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=184)
+[L=194] CLIENT-Carol   | SEND LEADERBOARD request
+[L=194] SERVER         | SEND QUESTION [ACCEPTED] to CLIENT-Bob
+[L=195] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=194)
+[L=196] CLIENT-Bob     | SEND ROUND_RESULTS request Q5
+[L=197] SERVER         | RECV ROUND_RESULTS request for Q5 from CLIENT-Bob (carried ts=196)
+[L=198] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=199] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=198)
+[L=199] SERVER         | RECV LEADERBOARD request from CLIENT-Alice (carried ts=192)
+[L=200] CLIENT-Bob     | SEND LEADERBOARD request
+[L=200] SERVER         | SEND LEADERBOARD [ACCEPTED] to CLIENT-Alice
+[L=201] CLIENT-Alice   | RECV LEADERBOARD response from SERVER (carried ts=200)
+[L=201] SERVER         | RECV LEADERBOARD request from CLIENT-Carol (carried ts=194)
+[L=202] SERVER         | SEND LEADERBOARD [ACCEPTED] to CLIENT-Carol
+[L=203] CLIENT-Carol   | RECV LEADERBOARD response from SERVER (carried ts=202)
+[L=203] SERVER         | RECV LEADERBOARD request from CLIENT-Bob (carried ts=200)
+[L=204] SERVER         | SEND LEADERBOARD [ACCEPTED] to CLIENT-Bob
+[L=205] CLIENT-Bob     | RECV LEADERBOARD response from SERVER (carried ts=204)

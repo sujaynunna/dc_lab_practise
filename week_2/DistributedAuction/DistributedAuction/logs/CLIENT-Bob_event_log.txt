@@ -1,0 +1,22 @@
+[L=  1] CLIENT-Bob     | SEND REGISTER request
+[L= 11] CLIENT-Bob     | RECV REGISTER response from SERVER (carried ts=10)
+[L= 26] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=25)
+[L= 27] CLIENT-Bob     | Bid decided: 150
+[L= 28] CLIENT-Bob     | SEND BID 150
+[L= 35] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=34)
+[L= 36] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=32)
+[L= 46] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=45)
+[L= 54] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=53)
+[L= 55] CLIENT-Bob     | Bid decided: 250
+[L= 56] CLIENT-Bob     | SEND BID 250
+[L= 63] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=62)
+[L= 64] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=60)
+[L= 71] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=70)
+[L= 72] CLIENT-Bob     | Bid decided: -5
+[L= 73] CLIENT-Bob     | SEND BID -5
+[L= 82] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=81)
+[L= 83] CLIENT-Bob     | Bid decided: 300
+[L= 84] CLIENT-Bob     | SEND BID 300
+[L=100] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=99)
+[L=102] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=101)
+[L=107] CLIENT-Bob     | RECV AUCTION_CLOSED from SERVER (carried ts=106)

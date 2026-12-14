@@ -1,0 +1,333 @@
+=== Starting RMI auction server: 'Vintage Laptop', starting price 100 ===
+[L=  1] SERVER         | Auction opened for 'Vintage Laptop', starting price 100
+
+=== TEST: invalid registration ===
+[L=  2] SERVER         | RECV REGISTER request from CLIENT-RAW-TESTER (carried ts=1)
+[L=  3] SERVER         | Registration of '  ' REJECTED: name cannot be empty
+[L=  4] SERVER         | SEND REGISTER [REJECTED] to CLIENT-RAW-TESTER
+   [PASS] empty name rejected
+
+=== Registering 4 bidders ===
+[L=  1] CLIENT-Alice   | SEND REGISTER request
+[L=  5] SERVER         | RECV REGISTER request from CLIENT-Alice (carried ts=1)
+[L=  6] SERVER         | Registered Alice as B1 (CLIENT-Alice)
+[L=  7] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Alice
+[L=  8] CLIENT-Alice   | RECV REGISTER response from SERVER (carried ts=7)
+    <Alice> Registered as B1. Item: Vintage Laptop, starting price 100, no bids yet.
+   [PASS] Alice registered
+[L=  1] CLIENT-Bob     | SEND REGISTER request
+[L=  8] SERVER         | RECV REGISTER request from CLIENT-Bob (carried ts=1)
+[L=  9] SERVER         | Registered Bob as B2 (CLIENT-Bob)
+[L= 10] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Bob
+[L= 11] CLIENT-Bob     | RECV REGISTER response from SERVER (carried ts=10)
+    <Bob> Registered as B2. Item: Vintage Laptop, starting price 100, no bids yet.
+   [PASS] Bob registered
+[L=  1] CLIENT-Carol   | SEND REGISTER request
+[L= 11] SERVER         | RECV REGISTER request from CLIENT-Carol (carried ts=1)
+[L= 12] SERVER         | Registered Carol as B3 (CLIENT-Carol)
+[L= 13] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Carol
+[L= 14] CLIENT-Carol   | RECV REGISTER response from SERVER (carried ts=13)
+    <Carol> Registered as B3. Item: Vintage Laptop, starting price 100, no bids yet.
+   [PASS] Carol registered
+[L=  1] CLIENT-Dave    | SEND REGISTER request
+[L= 14] SERVER         | RECV REGISTER request from CLIENT-Dave (carried ts=1)
+[L= 15] SERVER         | Registered Dave as B4 (CLIENT-Dave)
+[L= 16] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Dave
+[L= 17] CLIENT-Dave    | RECV REGISTER response from SERVER (carried ts=16)
+    <Dave> Registered as B4. Item: Vintage Laptop, starting price 100, no bids yet.
+   [PASS] Dave registered
+[L= 17] SERVER         | RECV REGISTER request from CLIENT-RAW-TESTER (carried ts=6)
+[L= 18] SERVER         | Registration of 'alice' REJECTED: name already taken
+[L= 19] SERVER         | SEND REGISTER [REJECTED] to CLIENT-RAW-TESTER
+   [PASS] duplicate name rejected
+
+=== PHASE 1: normal execution, causally related bids ===
+[L=  9] CLIENT-Alice   | Bid decided: 120
+[L= 10] CLIENT-Alice   | SEND BID 120
+[L= 20] SERVER         | RECV BID 120 from Alice from CLIENT-Alice (carried ts=10)
+[L= 21] SERVER         | BID VALIDATED (#1 Alice 120)
+[L= 22] SERVER         | HIGHEST BID UPDATED -> 120 by Alice (new highest bid)
+[L= 23] SERVER         | SEND BID_RESULT [ACCEPTED] to CLIENT-Alice
+[L= 24] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Alice
+[L= 25] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Bob
+[L= 26] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Carol
+[L= 27] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Dave
+[L= 25] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=24)
+    <Alice> [broadcast] New highest bid 120 by Alice
+[L= 26] CLIENT-Alice   | RECV BID_RESULT from SERVER (carried ts=23)
+    <Alice> Bid accepted: new highest bid.
+   [PASS] Alice bid 120 accepted
+   [PASS] Alice received broadcast of Alice 120
+[L= 26] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=25)
+    <Bob> [broadcast] New highest bid 120 by Alice
+[L= 27] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=26)
+    <Carol> [broadcast] New highest bid 120 by Alice
+[L= 28] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=27)
+    <Dave> [broadcast] New highest bid 120 by Alice
+   [PASS] Bob received broadcast of Alice 120
+   [PASS] Carol received broadcast of Alice 120
+   [PASS] Dave received broadcast of Alice 120
+[L= 27] CLIENT-Bob     | Bid decided: 150
+[L= 28] CLIENT-Bob     | SEND BID 150
+[L= 29] SERVER         | RECV BID 150 from Bob from CLIENT-Bob (carried ts=28)
+[L= 30] SERVER         | BID VALIDATED (#2 Bob 150)
+[L= 31] SERVER         | HIGHEST BID UPDATED -> 150 by Bob (new highest bid)
+[L= 32] SERVER         | SEND BID_RESULT [ACCEPTED] to CLIENT-Bob
+[L= 33] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Alice
+[L= 34] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Bob
+[L= 35] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=34)
+    <Bob> [broadcast] New highest bid 150 by Bob
+[L= 35] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Carol
+[L= 36] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Dave
+[L= 36] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=35)
+    <Carol> [broadcast] New highest bid 150 by Bob
+[L= 37] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=36)
+    <Dave> [broadcast] New highest bid 150 by Bob
+[L= 36] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=32)
+    <Bob> Bid accepted: new highest bid.
+   [PASS] Bob bid 150 accepted
+[L= 34] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=33)
+   [PASS] Alice(120) -> Bob(150) are CAUSAL (Bob saw a server message sent after Alice's bid arrived)
+
+=== PHASE 2: simultaneous bids (Carol 200 || Dave 180) ===
+[L= 37] CLIENT-Carol   | Bid decided: 200
+[L= 38] CLIENT-Carol   | SEND BID 200
+[L= 38] CLIENT-Dave    | Bid decided: 180
+[L= 39] CLIENT-Dave    | SEND BID 180
+    <Alice> [broadcast] New highest bid 150 by Bob
+[L= 39] SERVER         | RECV BID 200 from Carol from CLIENT-Carol (carried ts=38)
+[L= 40] SERVER         | BID VALIDATED (#3 Carol 200)
+[L= 41] SERVER         | HIGHEST BID UPDATED -> 200 by Carol (new highest bid)
+[L= 42] SERVER         | SEND BID_RESULT [ACCEPTED] to CLIENT-Carol
+[L= 43] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Alice
+[L= 44] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=43)
+    <Alice> [broadcast] New highest bid 200 by Carol
+[L= 44] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Bob
+[L= 45] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Carol
+[L= 46] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=45)
+    <Carol> [broadcast] New highest bid 200 by Carol
+[L= 45] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=44)
+    <Bob> [broadcast] New highest bid 200 by Carol
+[L= 46] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Dave
+[L= 47] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=46)
+    <Dave> [broadcast] New highest bid 200 by Carol
+[L= 47] SERVER         | RECV BID 180 from Dave from CLIENT-Dave (carried ts=39)
+[L= 48] SERVER         | BID VALIDATION FAILED (#4 Dave 180): outbid by a CONCURRENT bid: Carol 200 (no message path between the two bids)
+[L= 49] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Dave
+[L= 50] CLIENT-Dave    | RECV BID_RESULT from SERVER (carried ts=49)
+    <Dave> Bid rejected: outbid by a CONCURRENT bid: Carol 200 (no message path between the two bids)
+[L= 47] CLIENT-Carol   | RECV BID_RESULT from SERVER (carried ts=42)
+    <Carol> Bid accepted: new highest bid.
+   [PASS] Carol(200) || Dave(180) are CONCURRENT
+   [PASS] highest bid is Carol 200 regardless of arrival order
+   Dave's bid outcome: REJECTED: outbid by a CONCURRENT bid: Carol 200 (no message path between the two bids)
+
+=== PHASE 3: equal amounts, concurrent (Alice 250 || Bob 250) -> tie-break ===
+[L= 45] CLIENT-Alice   | Bid decided: 250
+[L= 46] CLIENT-Alice   | SEND BID 250
+[L= 46] CLIENT-Bob     | Bid decided: 250
+[L= 47] CLIENT-Bob     | SEND BID 250
+[L= 50] SERVER         | RECV BID 250 from Alice from CLIENT-Alice (carried ts=46)
+[L= 51] SERVER         | BID VALIDATED (#5 Alice 250)
+[L= 52] SERVER         | HIGHEST BID UPDATED -> 250 by Alice (new highest bid)
+[L= 53] SERVER         | SEND BID_RESULT [ACCEPTED] to CLIENT-Alice
+[L= 54] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Alice
+[L= 55] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Bob
+[L= 56] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Carol
+[L= 57] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Dave
+[L= 58] SERVER         | RECV BID 250 from Bob from CLIENT-Bob (carried ts=47)
+[L= 59] SERVER         | BID VALIDATION FAILED (#6 Bob 250): lost tie-break against Alice (same amount 250; L(submit) 47 vs 46, ties by process ID)
+[L= 60] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Bob
+[L= 61] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=60)
+    <Bob> Bid rejected: lost tie-break against Alice (same amount 250; L(submit) 47 vs 46, ties by process ID)
+[L= 54] CLIENT-Alice   | RECV BID_RESULT from SERVER (carried ts=53)
+    <Alice> Bid accepted: new highest bid.
+[L= 62] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=55)
+    <Bob> [broadcast] New highest bid 250 by Alice
+   L(submit): Alice=46, Bob=47 -> expected winner by rule (lower L, then lower process ID): Alice
+   [PASS] tie-break winner is Alice
+   [PASS] loser's bid did not remain highest
+   [PASS] winner's bid is the final highest
+   [PASS] equal amount AND equal timestamp: smaller process ID wins
+   [PASS] same result for either argument order (deterministic)
+[L= 55] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=54)
+    <Alice> [broadcast] New highest bid 250 by Alice
+[L= 58] CLIENT-Dave    | RECV BID_UPDATE from SERVER (carried ts=57)
+    <Dave> [broadcast] New highest bid 250 by Alice
+[L= 57] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=56)
+    <Carol> [broadcast] New highest bid 250 by Alice
+
+=== PHASE 4: invalid bids ===
+[L= 59] CLIENT-Dave    | Bid decided: 240
+[L= 60] CLIENT-Dave    | SEND BID 240
+[L= 61] SERVER         | RECV BID 240 from Dave from CLIENT-Dave (carried ts=60)
+[L= 62] SERVER         | BID VALIDATION FAILED (#7 Dave 240): bid too low: not above current highest 250 by Alice (bidder had already seen server state after that bid)
+[L= 63] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Dave
+[L= 64] CLIENT-Dave    | RECV BID_RESULT from SERVER (carried ts=63)
+    <Dave> Bid rejected: bid too low: not above current highest 250 by Alice (bidder had already seen server state after that bid)
+   [PASS] bid below current highest rejected (bidder had seen it): Bid rejected: bid too low: not above current highest 250 by Alice (bidder had already seen server state after that bid)
+[L= 63] CLIENT-Bob     | Bid decided: -5
+[L= 64] CLIENT-Bob     | SEND BID -5
+[L= 65] SERVER         | RECV BID -5 from Bob from CLIENT-Bob (carried ts=64)
+[L= 66] SERVER         | BID VALIDATION FAILED (#8 Bob -5): bid must be positive
+[L= 67] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Bob
+[L= 68] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=67)
+    <Bob> Bid rejected: bid must be positive
+   [PASS] negative bid rejected
+[L= 58] CLIENT-Carol   | Bid decided: 50
+[L= 59] CLIENT-Carol   | SEND BID 50
+[L= 68] SERVER         | RECV BID 50 from Carol from CLIENT-Carol (carried ts=59)
+[L= 69] SERVER         | BID VALIDATION FAILED (#9 Carol 50): bid 50 is below the starting price 100
+[L= 70] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Carol
+[L= 71] CLIENT-Carol   | RECV BID_RESULT from SERVER (carried ts=70)
+    <Carol> Bid rejected: bid 50 is below the starting price 100
+   [PASS] bid below starting price rejected
+[L= 71] SERVER         | RECV BID 900 from Ghost from CLIENT-RAW-TESTER (carried ts=21)
+[L= 72] SERVER         | BID VALIDATION FAILED (#10 Ghost 900): unknown bidder
+[L= 73] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-RAW-TESTER
+   [PASS] unknown bidder rejected
+[L= 76] SERVER         | RECV BID 900 from Alice from CLIENT-RAW-TESTER (carried ts=75)
+[L= 77] SERVER         | BID VALIDATION FAILED (#11 Alice 900): process ID does not match registered bidder
+[L= 78] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-RAW-TESTER
+   [PASS] spoofed process ID rejected
+
+=== PHASE 5: a bidder leaves, final bid, termination, winner ===
+[L= 65] CLIENT-Dave    | SEND LEAVE request
+[L= 79] SERVER         | RECV LEAVE request from CLIENT-Dave (carried ts=65)
+[L= 80] SERVER         | Dave LEFT the auction (earlier bids remain binding)
+[L= 81] SERVER         | SEND LEAVE [ACCEPTED] to CLIENT-Dave
+[L= 82] CLIENT-Dave    | RECV LEAVE response from SERVER (carried ts=81)
+    <Dave> Goodbye Dave
+[L= 69] CLIENT-Bob     | Bid decided: 300
+[L= 70] CLIENT-Bob     | SEND BID 300
+[L= 82] SERVER         | RECV BID 300 from Bob from CLIENT-Bob (carried ts=70)
+[L= 83] SERVER         | BID VALIDATED (#12 Bob 300)
+[L= 84] SERVER         | HIGHEST BID UPDATED -> 300 by Bob (new highest bid)
+[L= 85] SERVER         | SEND BID_RESULT [ACCEPTED] to CLIENT-Bob
+[L= 86] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Alice
+[L= 87] CLIENT-Alice   | RECV BID_UPDATE from SERVER (carried ts=86)
+    <Alice> [broadcast] New highest bid 300 by Bob
+[L= 87] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Bob
+[L= 88] SERVER         | SEND BID_UPDATE broadcast to CLIENT-Carol
+[L= 89] CLIENT-Carol   | RECV BID_UPDATE from SERVER (carried ts=88)
+    <Carol> [broadcast] New highest bid 300 by Bob
+[L= 88] CLIENT-Bob     | RECV BID_UPDATE from SERVER (carried ts=87)
+    <Bob> [broadcast] New highest bid 300 by Bob
+[L= 89] CLIENT-Bob     | RECV BID_RESULT from SERVER (carried ts=85)
+    <Bob> Bid accepted: new highest bid.
+   [PASS] Bob bid 300 accepted
+[L= 89] SERVER         | AUCTION CLOSED
+[L= 90] SERVER         | WINNER IDENTIFIED: WINNER: Bob with 300
+[L= 91] SERVER         | SEND AUCTION_CLOSED broadcast to CLIENT-Alice
+[L= 92] SERVER         | SEND AUCTION_CLOSED broadcast to CLIENT-Bob
+[L= 92] CLIENT-Alice   | RECV AUCTION_CLOSED from SERVER (carried ts=91)
+    <Alice> [broadcast] WINNER: Bob with 300
+[L= 93] SERVER         | SEND AUCTION_CLOSED broadcast to CLIENT-Carol
+[L= 93] CLIENT-Bob     | RECV AUCTION_CLOSED from SERVER (carried ts=92)
+    <Bob> [broadcast] WINNER: Bob with 300
+[L= 94] CLIENT-Carol   | RECV AUCTION_CLOSED from SERVER (carried ts=93)
+    <Carol> [broadcast] WINNER: Bob with 300
+   [PASS] auction closed
+   [PASS] Alice received AUCTION_CLOSED with winner Bob
+   [PASS] Bob received AUCTION_CLOSED with winner Bob
+   [PASS] Carol received AUCTION_CLOSED with winner Bob
+   [PASS] Dave (left) did not receive the closing broadcast
+   [PASS] server winner = Bob 300
+[L= 95] CLIENT-Carol   | Bid decided: 400
+[L= 96] CLIENT-Carol   | SEND BID 400
+[L= 97] SERVER         | RECV BID 400 from Carol from CLIENT-Carol (carried ts=96)
+[L= 98] SERVER         | BID VALIDATION FAILED (#13 Carol 400): auction is closed
+[L= 99] SERVER         | SEND BID_RESULT [REJECTED] to CLIENT-Carol
+[L=100] CLIENT-Carol   | RECV BID_RESULT from SERVER (carried ts=99)
+    <Carol> Bid rejected: auction is closed
+   [PASS] bid after close rejected
+
+=== CONSISTENCY AND LAMPORT CLOCK CHECKS ===
+   server highest-bid updates: [120, 150, 200, 250, 300]
+   [PASS] Alice's received broadcasts equal the server's update sequence
+   [PASS] Carol's received broadcasts equal the server's update sequence
+   [PASS] each process's timestamps strictly increase
+   [PASS] every RECV timestamp > carried timestamp (max(C,Tm)+1)
+
+=== SERVER REPORT: bid history, ordering, causal/concurrent analysis ===
+BID HISTORY for 'Vintage Laptop' (starting price 100)
+1) Server arrival order (seq, bidder, amount, L(submit), L(recv), L(validate), L(update), outcome)
+  #1  Alice     120  L(submit)=10  L(recv)=20  L(valid)=21  L(update)=22  ACCEPTED: new highest bid  [later superseded]
+  #2  Bob       150  L(submit)=28  L(recv)=29  L(valid)=30  L(update)=31  ACCEPTED: new highest bid  [later superseded]
+  #3  Carol     200  L(submit)=38  L(recv)=39  L(valid)=40  L(update)=41  ACCEPTED: new highest bid  [later superseded]
+  #4  Dave      180  L(submit)=39  L(recv)=47  L(valid)=48  L(update)=-   REJECTED: outbid by a CONCURRENT bid: Carol 200 (no message path between the two bids)
+  #5  Alice     250  L(submit)=46  L(recv)=50  L(valid)=51  L(update)=52  ACCEPTED: new highest bid  [later superseded]
+  #6  Bob       250  L(submit)=47  L(recv)=58  L(valid)=59  L(update)=-   REJECTED: lost tie-break against Alice (same amount 250; L(submit) 47 vs 46, ties by process ID)
+  #7  Dave      240  L(submit)=60  L(recv)=61  L(valid)=62  L(update)=-   REJECTED: bid too low: not above current highest 250 by Alice (bidder had already seen server state after that bid)
+  #8  Bob        -5  L(submit)=64  L(recv)=65  L(valid)=66  L(update)=-   REJECTED: bid must be positive
+  #9  Carol      50  L(submit)=59  L(recv)=68  L(valid)=69  L(update)=-   REJECTED: bid 50 is below the starting price 100
+  #10 Ghost     900  L(submit)=21  L(recv)=71  L(valid)=72  L(update)=-   REJECTED: unknown bidder
+  #11 Alice     900  L(submit)=75  L(recv)=76  L(valid)=77  L(update)=-   REJECTED: process ID does not match registered bidder
+  #12 Bob       300  L(submit)=70  L(recv)=82  L(valid)=83  L(update)=84  ACCEPTED: new highest bid
+  #13 Carol     400  L(submit)=96  L(recv)=97  L(valid)=98  L(update)=-   REJECTED: auction is closed
+2) Deterministic event order of submissions = (Lamport submit ts, process ID):
+  L=10  CLIENT-Alice   bid 120 (#1)
+  L=21  CLIENT-RAW-TESTER bid 900 (#10)
+  L=28  CLIENT-Bob     bid 150 (#2)
+  L=38  CLIENT-Carol   bid 200 (#3)
+  L=39  CLIENT-Dave    bid 180 (#4)
+  L=46  CLIENT-Alice   bid 250 (#5)
+  L=47  CLIENT-Bob     bid 250 (#6)
+  L=59  CLIENT-Carol   bid 50 (#9)
+  L=60  CLIENT-Dave    bid 240 (#7)
+  L=64  CLIENT-Bob     bid -5 (#8)
+  L=70  CLIENT-Bob     bid 300 (#12)
+  L=75  CLIENT-RAW-TESTER bid 900 (#11)
+  L=96  CLIENT-Carol   bid 400 (#13)
+3) Causal / concurrent analysis of well-formed bid submissions (pairs in arrival order):
+  #1 Alice 120 -> #2 Bob 150 : CAUSAL (L(last seen server ts)=25 > L(recv #1)=20)
+  #1 Alice 120 -> #3 Carol 200 : CAUSAL (L(last seen server ts)=35 > L(recv #1)=20)
+  #1 Alice 120 -> #4 Dave 180 : CAUSAL (L(last seen server ts)=36 > L(recv #1)=20)
+  #1 Alice 120 -> #5 Alice 250 : CAUSAL (same process)
+  #1 Alice 120 -> #6 Bob 250 : CAUSAL (L(last seen server ts)=44 > L(recv #1)=20)
+  #1 Alice 120 -> #7 Dave 240 : CAUSAL (L(last seen server ts)=57 > L(recv #1)=20)
+  #1 Alice 120 -> #12 Bob 300 : CAUSAL (L(last seen server ts)=67 > L(recv #1)=20)
+  #2 Bob 150 -> #3 Carol 200 : CAUSAL (L(last seen server ts)=35 > L(recv #2)=29)
+  #2 Bob 150 -> #4 Dave 180 : CAUSAL (L(last seen server ts)=36 > L(recv #2)=29)
+  #2 Bob 150 -> #5 Alice 250 : CAUSAL (L(last seen server ts)=43 > L(recv #2)=29)
+  #2 Bob 150 -> #6 Bob 250 : CAUSAL (same process)
+  #2 Bob 150 -> #7 Dave 240 : CAUSAL (L(last seen server ts)=57 > L(recv #2)=29)
+  #2 Bob 150 -> #12 Bob 300 : CAUSAL (same process)
+  #3 Carol 200 || #4 Dave 180 : CONCURRENT (last seen server ts 36 <= recv 39; L(submit) 38 vs 39 does not imply causality
+  #3 Carol 200 -> #5 Alice 250 : CAUSAL (L(last seen server ts)=43 > L(recv #3)=39)
+  #3 Carol 200 -> #6 Bob 250 : CAUSAL (L(last seen server ts)=44 > L(recv #3)=39)
+  #3 Carol 200 -> #7 Dave 240 : CAUSAL (L(last seen server ts)=57 > L(recv #3)=39)
+  #3 Carol 200 -> #12 Bob 300 : CAUSAL (L(last seen server ts)=67 > L(recv #3)=39)
+  #4 Dave 180 || #5 Alice 250 : CONCURRENT (last seen server ts 43 <= recv 47; L(submit) 39 vs 46 does not imply causality
+  #4 Dave 180 || #6 Bob 250 : CONCURRENT (last seen server ts 44 <= recv 47; L(submit) 39 vs 47 does not imply causality
+  #4 Dave 180 -> #7 Dave 240 : CAUSAL (same process)
+  #4 Dave 180 -> #12 Bob 300 : CAUSAL (L(last seen server ts)=67 > L(recv #4)=47)
+  #5 Alice 250 || #6 Bob 250 : CONCURRENT (last seen server ts 44 <= recv 50; L(submit) 46 vs 47 does not imply causality
+  #5 Alice 250 -> #7 Dave 240 : CAUSAL (L(last seen server ts)=57 > L(recv #5)=50)
+  #5 Alice 250 -> #12 Bob 300 : CAUSAL (L(last seen server ts)=67 > L(recv #5)=50)
+  #6 Bob 250 || #7 Dave 240 : CONCURRENT (last seen server ts 57 <= recv 58; L(submit) 47 vs 60 does not imply causality
+  #6 Bob 250 -> #12 Bob 300 : CAUSAL (same process)
+  #7 Dave 240 -> #12 Bob 300 : CAUSAL (L(last seen server ts)=67 > L(recv #7)=61)
+4) Final ranking of well-formed bids (amount desc, L(submit) asc, process ID asc):
+  1. Bob       300  L(submit)=70  (#12)
+  2. Alice     250  L(submit)=46  (#5)
+  3. Bob       250  L(submit)=47  (#6)
+  4. Dave      240  L(submit)=60  (#7)
+  5. Carol     200  L(submit)=38  (#3)
+  6. Dave      180  L(submit)=39  (#4)
+  7. Bob       150  L(submit)=28  (#2)
+  8. Alice     120  L(submit)=10  (#1)
+Status: CLOSED. WINNER: Bob with 300
+
+=== Equal-timestamp events on different processes (concurrent) ===
+   L=1 -> [CLIENT-Alice, CLIENT-Bob, CLIENT-Carol, CLIENT-Dave, SERVER]
+   L=8 -> [CLIENT-Alice, SERVER]
+   L=9 -> [CLIENT-Alice, SERVER]
+   L=10 -> [CLIENT-Alice, SERVER]
+   L=11 -> [CLIENT-Bob, SERVER]
+   L=14 -> [CLIENT-Carol, SERVER]
+   L=17 -> [CLIENT-Dave, SERVER]
+   L=25 -> [CLIENT-Alice, SERVER]
+
+=== SUMMARY: 37 passed, 0 failed ===
+Logs written to /home/claude/out2/DistributedAuction/logs

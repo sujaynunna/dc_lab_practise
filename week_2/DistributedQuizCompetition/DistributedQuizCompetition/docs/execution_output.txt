@@ -1,0 +1,751 @@
+=== Starting RMI quiz server (auto-start with 4 players) ===
+[L=  1] SERVER         | Quiz server initialised (lobby open)
+
+=== TEST: invalid registration (empty name) ===
+[L=  2] SERVER         | RECV REGISTER request from CLIENT-RAW-TESTER (carried ts=1)
+[L=  3] SERVER         | Registration of '  ' REJECTED: name cannot be empty
+[L=  4] SERVER         | SEND REGISTER [REJECTED] to CLIENT-RAW-TESTER
+   [PASS] empty name rejected
+
+=== Starting 4 clients (Alice, Bob, Carol, Dave) ===
+[L=  1] CLIENT-Alice   | SEND REGISTER request
+[L=  5] SERVER         | RECV REGISTER request from CLIENT-Alice (carried ts=1)
+[L=  6] SERVER         | Registered Alice as P1 (CLIENT-Alice)
+[L=  7] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Alice
+[L=  8] CLIENT-Alice   | RECV REGISTER response from SERVER (carried ts=7)
+    <Alice> Registration successful. Your ID is P1
+    <Alice> Waiting for the quiz to start...
+[L=  9] CLIENT-Alice   | SEND GET_QUESTION request
+[L= 10] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=9)
+[L=  1] CLIENT-Bob     | SEND REGISTER request
+[L= 11] SERVER         | RECV REGISTER request from CLIENT-Bob (carried ts=1)
+[L= 12] SERVER         | Registered Bob as P2 (CLIENT-Bob)
+[L= 13] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Bob
+[L= 14] CLIENT-Bob     | RECV REGISTER response from SERVER (carried ts=13)
+    <Bob> Registration successful. Your ID is P2
+    <Bob> Waiting for the quiz to start...
+[L= 15] CLIENT-Bob     | SEND GET_QUESTION request
+[L= 16] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=15)
+[L=  1] CLIENT-Carol   | SEND REGISTER request
+[L= 17] SERVER         | RECV REGISTER request from CLIENT-Carol (carried ts=1)
+[L= 18] SERVER         | Registered Carol as P3 (CLIENT-Carol)
+[L= 19] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Carol
+[L= 20] CLIENT-Carol   | RECV REGISTER response from SERVER (carried ts=19)
+    <Carol> Registration successful. Your ID is P3
+    <Carol> Waiting for the quiz to start...
+[L= 21] CLIENT-Carol   | SEND GET_QUESTION request
+[L= 22] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=21)
+[L=  1] CLIENT-Dave    | SEND REGISTER request
+[L= 23] SERVER         | RECV REGISTER request from CLIENT-Dave (carried ts=1)
+[L= 24] SERVER         | Registered Dave as P4 (CLIENT-Dave)
+[L= 25] SERVER         | SEND REGISTER [ACCEPTED] to CLIENT-Dave
+[L= 26] SERVER         | QUIZ STARTED with 4 player(s)
+[L= 27] SERVER         | QUESTION 1 DISTRIBUTION opened (4 active players)
+[L= 28] SERVER         | SEND QUESTION 1 (distributed to Alice) to CLIENT-Alice
+[L= 29] SERVER         | SEND QUESTION 1 (distributed to Carol) to CLIENT-Carol
+[L= 29] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=28)
+    <Alice> Question 1: What is the capital of India?
+    <Alice>   A. Mumbai
+    <Alice>   B. New Delhi
+    <Alice>   C. Chennai
+    <Alice>   D. Kolkata
+[L= 26] CLIENT-Dave    | RECV REGISTER response from SERVER (carried ts=25)
+    <Dave> Registration successful. Your ID is P4
+    <Dave> Waiting for the quiz to start...
+[L= 27] CLIENT-Dave    | SEND GET_QUESTION request
+[L= 30] SERVER         | RECV GET_QUESTION request from CLIENT-Dave (carried ts=27)
+[L= 31] SERVER         | SEND QUESTION 1 (distributed to Dave) to CLIENT-Dave
+[L= 32] SERVER         | SEND QUESTION 1 (distributed to Bob) to CLIENT-Bob
+[L= 30] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=29)
+    <Carol> Question 1: What is the capital of India?
+    <Carol>   A. Mumbai
+    <Carol>   B. New Delhi
+    <Carol>   C. Chennai
+    <Carol>   D. Kolkata
+[L= 32] CLIENT-Dave    | RECV QUESTION message from SERVER (carried ts=31)
+    <Dave> Question 1: What is the capital of India?
+    <Dave>   A. Mumbai
+    <Dave>   B. New Delhi
+    <Dave>   C. Chennai
+    <Dave>   D. Kolkata
+[L= 33] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=32)
+    <Bob> Question 1: What is the capital of India?
+    <Bob>   A. Mumbai
+    <Bob>   B. New Delhi
+    <Bob>   C. Chennai
+    <Bob>   D. Kolkata
+
+=== TEST: invalid operations while quiz is running ===
+[L= 33] SERVER         | RECV REGISTER request from CLIENT-RAW-TESTER (carried ts=6)
+[L= 34] SERVER         | Registration of 'Eve' REJECTED: quiz already started/finished
+[L= 35] SERVER         | SEND REGISTER [REJECTED] to CLIENT-RAW-TESTER
+   [PASS] late registration rejected
+[L= 38] SERVER         | RECV ANSWER for Q1 from Ghost from CLIENT-RAW-TESTER (carried ts=37)
+[L= 39] SERVER         | VALIDATION FAILED for P99: unknown player
+[L= 40] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-RAW-TESTER
+   [PASS] unknown player rejected
+[L= 43] SERVER         | RECV ANSWER for Q1 from Alice from CLIENT-RAW-TESTER (carried ts=42)
+[L= 44] SERVER         | VALIDATION FAILED for Alice: process ID does not match registered player
+[L= 45] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-RAW-TESTER
+   [PASS] spoofed process ID rejected
+[L= 30] CLIENT-Alice   | Answer selected for Q1: B
+[L= 31] CLIENT-Alice   | SEND ANSWER SUBMIT Q1 = B
+[L= 31] CLIENT-Carol   | Answer selected for Q1: B
+[L= 32] CLIENT-Carol   | SEND ANSWER SUBMIT Q1 = B
+[L= 33] CLIENT-Dave    | Answer selected for Q1: B
+[L= 34] CLIENT-Dave    | SEND ANSWER SUBMIT Q1 = B
+[L= 34] CLIENT-Bob     | Answer selected for Q1: B
+[L= 35] CLIENT-Bob     | SEND ANSWER SUBMIT Q1 = B
+[L= 46] SERVER         | RECV ANSWER for Q1 from Bob from CLIENT-Bob (carried ts=35)
+[L= 47] SERVER         | Answer VALIDATED for Bob: B (correct)
+[L= 48] SERVER         | SCORE UPDATED for Bob -> 10
+[L= 49] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L= 50] SERVER         | RECV ANSWER for Q1 from Carol from CLIENT-Carol (carried ts=32)
+[L= 51] SERVER         | Answer VALIDATED for Carol: B (correct)
+[L= 52] SERVER         | SCORE UPDATED for Carol -> 10
+[L= 53] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L= 54] SERVER         | RECV ANSWER for Q1 from Dave from CLIENT-Dave (carried ts=34)
+[L= 55] SERVER         | Answer VALIDATED for Dave: B (correct)
+[L= 56] SERVER         | SCORE UPDATED for Dave -> 10
+[L= 57] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Dave
+[L= 58] CLIENT-Dave    | RECV ANSWER_RESULT from SERVER (carried ts=57)
+    <Dave> Correct! +10 points.  Your score: 10
+[L= 59] CLIENT-Dave    | SEND LEAVE request
+[L= 50] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=49)
+    <Bob> Correct! +10 points.  Your score: 10
+    <Bob> Waiting for the other participants...
+[L= 51] CLIENT-Bob     | SEND GET_QUESTION request
+[L= 54] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=53)
+    <Carol> Correct! +10 points.  Your score: 10
+[L= 58] SERVER         | RECV ANSWER for Q1 from Alice from CLIENT-Alice (carried ts=31)
+[L= 59] SERVER         | Answer VALIDATED for Alice: B (correct)
+[L= 60] SERVER         | SCORE UPDATED for Alice -> 10
+[L= 61] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L= 62] SERVER         | ROUND 1 CLOSED: 4 answer(s) collected
+[L= 63] SERVER         | QUESTION 2 DISTRIBUTION opened (4 active players)
+[L= 64] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=51)
+[L= 65] SERVER         | SEND QUESTION 2 (distributed to Bob) to CLIENT-Bob
+[L= 66] SERVER         | RECV LEAVE request from CLIENT-Dave (carried ts=59)
+[L= 67] SERVER         | Dave LEFT the quiz
+[L= 68] SERVER         | SEND LEAVE [ACCEPTED] to CLIENT-Dave
+[L= 66] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=65)
+[L= 67] CLIENT-Bob     | SEND ROUND_RESULTS request Q1
+[L= 69] CLIENT-Dave    | RECV LEAVE response from SERVER (carried ts=68)
+    <Dave> Goodbye Dave
+[L= 62] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=61)
+    <Alice> Correct! +10 points.  Your score: 10
+    <Alice> Waiting for the other participants...
+[L= 63] CLIENT-Alice   | SEND GET_QUESTION request
+[L= 69] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=63)
+[L= 70] SERVER         | SEND QUESTION 2 (distributed to Alice) to CLIENT-Alice
+[L= 71] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=70)
+[L= 72] CLIENT-Alice   | SEND ROUND_RESULTS request Q1
+[L= 73] SERVER         | RECV ROUND_RESULTS request for Q1 from CLIENT-Alice (carried ts=72)
+[L= 74] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L= 75] SERVER         | RECV ROUND_RESULTS request for Q1 from CLIENT-Bob (carried ts=67)
+[L= 76] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L= 75] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=74)
+    <Alice> ROUND 1 RESULTS - What is the capital of India? (correct: B)
+    <Alice> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Alice>   #1 Alice    CLIENT-Alice   L(submit)=31  L(server recv)=58  answer=B CORRECT
+    <Alice>   #2 Carol    CLIENT-Carol   L(submit)=32  L(server recv)=50  answer=B CORRECT
+    <Alice>   #3 Dave     CLIENT-Dave    L(submit)=34  L(server recv)=54  answer=B CORRECT
+    <Alice>   #4 Bob      CLIENT-Bob     L(submit)=35  L(server recv)=46  answer=B CORRECT
+    <Alice> Causal / concurrent analysis of submissions:
+    <Alice>   Bob || Carol  CONCURRENT : no message path in either direction (Carol had only seen server ts 29 <= 46); note L(Carol)=32 < L(Bob)=35 yet NOT causally ordered
+    <Alice>   Bob || Dave  CONCURRENT : no message path in either direction (Dave had only seen server ts 31 <= 46); note L(Dave)=34 < L(Bob)=35 yet NOT causally ordered
+    <Alice>   Bob || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 46); note L(Alice)=31 < L(Bob)=35 yet NOT causally ordered
+    <Alice>   Carol || Dave  CONCURRENT : no message path in either direction (Dave had only seen server ts 31 <= 50); note L(Carol)=32 < L(Dave)=34 yet NOT causally ordered
+    <Alice>   Carol || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 50); note L(Alice)=31 < L(Carol)=32 yet NOT causally ordered
+    <Alice>   Dave || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 54); note L(Alice)=31 < L(Dave)=34 yet NOT causally ordered
+    <Alice> 
+    <Alice> Question 2: Which language runs on the Java Virtual Machine?
+    <Alice>   A. C
+    <Alice>   B. Java
+    <Alice>   C. HTML
+    <Alice>   D. SQL
+[L= 76] CLIENT-Alice   | Answer selected for Q2: B
+[L= 77] CLIENT-Alice   | SEND ANSWER SUBMIT Q2 = B
+[L= 77] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=76)
+    <Bob> ROUND 1 RESULTS - What is the capital of India? (correct: B)
+    <Bob> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Bob>   #1 Alice    CLIENT-Alice   L(submit)=31  L(server recv)=58  answer=B CORRECT
+    <Bob>   #2 Carol    CLIENT-Carol   L(submit)=32  L(server recv)=50  answer=B CORRECT
+    <Bob>   #3 Dave     CLIENT-Dave    L(submit)=34  L(server recv)=54  answer=B CORRECT
+    <Bob>   #4 Bob      CLIENT-Bob     L(submit)=35  L(server recv)=46  answer=B CORRECT
+    <Bob> Causal / concurrent analysis of submissions:
+    <Bob>   Bob || Carol  CONCURRENT : no message path in either direction (Carol had only seen server ts 29 <= 46); note L(Carol)=32 < L(Bob)=35 yet NOT causally ordered
+    <Bob>   Bob || Dave  CONCURRENT : no message path in either direction (Dave had only seen server ts 31 <= 46); note L(Dave)=34 < L(Bob)=35 yet NOT causally ordered
+    <Bob>   Bob || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 46); note L(Alice)=31 < L(Bob)=35 yet NOT causally ordered
+    <Bob>   Carol || Dave  CONCURRENT : no message path in either direction (Dave had only seen server ts 31 <= 50); note L(Carol)=32 < L(Dave)=34 yet NOT causally ordered
+    <Bob>   Carol || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 50); note L(Alice)=31 < L(Carol)=32 yet NOT causally ordered
+    <Bob>   Dave || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 54); note L(Alice)=31 < L(Dave)=34 yet NOT causally ordered
+    <Bob> 
+    <Bob> Question 2: Which language runs on the Java Virtual Machine?
+    <Bob>   A. C
+    <Bob>   B. Java
+    <Bob>   C. HTML
+    <Bob>   D. SQL
+[L= 78] CLIENT-Bob     | Answer selected for Q2: B
+[L= 79] CLIENT-Bob     | SEND ANSWER SUBMIT Q2 = B
+[L= 78] SERVER         | RECV ANSWER for Q2 from Alice from CLIENT-Alice (carried ts=77)
+[L= 79] SERVER         | Answer VALIDATED for Alice: B (correct)
+[L= 80] SERVER         | SCORE UPDATED for Alice -> 20
+[L= 81] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L= 82] SERVER         | RECV ANSWER for Q2 from Bob from CLIENT-Bob (carried ts=79)
+[L= 83] SERVER         | Answer VALIDATED for Bob: B (correct)
+[L= 84] SERVER         | SCORE UPDATED for Bob -> 20
+[L= 85] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L= 86] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=85)
+    <Bob> Correct! +10 points.  Your score: 20
+    <Bob> Waiting for the other participants...
+[L= 87] CLIENT-Bob     | SEND GET_QUESTION request
+[L= 82] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=81)
+    <Alice> Correct! +10 points.  Your score: 20
+[L= 83] CLIENT-Alice   | SEND ANSWER SUBMIT Q2 = B
+[L= 88] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=87)
+[L= 89] SERVER         | RECV ANSWER for Q2 from Alice from CLIENT-Alice (carried ts=83)
+[L= 90] SERVER         | VALIDATION FAILED for Alice: duplicate answer for question 2
+[L= 91] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-Alice
+    <Carol> Waiting for the other participants...
+[L= 55] CLIENT-Carol   | SEND GET_QUESTION request
+[L= 92] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=91)
+[L= 93] CLIENT-Alice   | SEND ANSWER SUBMIT Q99 = A
+[L= 94] SERVER         | RECV ANSWER for Q99 from Alice from CLIENT-Alice (carried ts=93)
+[L= 95] SERVER         | VALIDATION FAILED for Alice: question 99 is not the open question (open: 2)
+[L= 96] SERVER         | SEND ANSWER_RESULT [REJECTED] to CLIENT-Alice
+[L= 97] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=55)
+[L= 98] SERVER         | SEND QUESTION 2 (distributed to Carol) to CLIENT-Carol
+[L= 97] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=96)
+    <Alice> Waiting for the other participants...
+[L= 98] CLIENT-Alice   | SEND GET_QUESTION request
+[L= 99] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=98)
+[L=100] CLIENT-Carol   | SEND ROUND_RESULTS request Q1
+[L= 99] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=98)
+[L=101] SERVER         | RECV ROUND_RESULTS request for Q1 from CLIENT-Carol (carried ts=100)
+[L=102] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=103] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=102)
+    <Carol> ROUND 1 RESULTS - What is the capital of India? (correct: B)
+    <Carol> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Carol>   #1 Alice    CLIENT-Alice   L(submit)=31  L(server recv)=58  answer=B CORRECT
+    <Carol>   #2 Carol    CLIENT-Carol   L(submit)=32  L(server recv)=50  answer=B CORRECT
+    <Carol>   #3 Dave     CLIENT-Dave    L(submit)=34  L(server recv)=54  answer=B CORRECT
+    <Carol>   #4 Bob      CLIENT-Bob     L(submit)=35  L(server recv)=46  answer=B CORRECT
+    <Carol> Causal / concurrent analysis of submissions:
+    <Carol>   Bob || Carol  CONCURRENT : no message path in either direction (Carol had only seen server ts 29 <= 46); note L(Carol)=32 < L(Bob)=35 yet NOT causally ordered
+    <Carol>   Bob || Dave  CONCURRENT : no message path in either direction (Dave had only seen server ts 31 <= 46); note L(Dave)=34 < L(Bob)=35 yet NOT causally ordered
+    <Carol>   Bob || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 46); note L(Alice)=31 < L(Bob)=35 yet NOT causally ordered
+    <Carol>   Carol || Dave  CONCURRENT : no message path in either direction (Dave had only seen server ts 31 <= 50); note L(Carol)=32 < L(Dave)=34 yet NOT causally ordered
+    <Carol>   Carol || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 50); note L(Alice)=31 < L(Carol)=32 yet NOT causally ordered
+    <Carol>   Dave || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 54); note L(Alice)=31 < L(Dave)=34 yet NOT causally ordered
+    <Carol> 
+    <Carol> Question 2: Which language runs on the Java Virtual Machine?
+    <Carol>   A. C
+    <Carol>   B. Java
+    <Carol>   C. HTML
+    <Carol>   D. SQL
+[L=104] CLIENT-Carol   | Answer selected for Q2: B
+[L=105] CLIENT-Carol   | SEND ANSWER SUBMIT Q2 = B
+[L=106] SERVER         | RECV ANSWER for Q2 from Carol from CLIENT-Carol (carried ts=105)
+[L=107] SERVER         | Answer VALIDATED for Carol: B (correct)
+[L=108] SERVER         | SCORE UPDATED for Carol -> 20
+[L=109] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=110] SERVER         | ROUND 2 CLOSED: 3 answer(s) collected
+[L=111] SERVER         | QUESTION 3 DISTRIBUTION opened (3 active players)
+[L=112] SERVER         | SEND QUESTION 3 (distributed to Bob) to CLIENT-Bob
+[L=113] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=112)
+[L=113] SERVER         | SEND QUESTION 3 (distributed to Alice) to CLIENT-Alice
+[L=114] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=113)
+[L=115] CLIENT-Alice   | SEND ROUND_RESULTS request Q2
+[L=116] SERVER         | RECV ROUND_RESULTS request for Q2 from CLIENT-Alice (carried ts=115)
+[L=117] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=110] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=109)
+    <Carol> Correct! +10 points.  Your score: 20
+    <Carol> Waiting for the other participants...
+[L=111] CLIENT-Carol   | SEND GET_QUESTION request
+[L=118] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=117)
+    <Alice> ROUND 2 RESULTS - Which language runs on the Java Virtual Machine? (correct: B)
+    <Alice> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Alice>   #1 Alice    CLIENT-Alice   L(submit)=77  L(server recv)=78  answer=B CORRECT
+    <Alice>   #2 Bob      CLIENT-Bob     L(submit)=79  L(server recv)=82  answer=B CORRECT
+    <Alice>   #3 Carol    CLIENT-Carol   L(submit)=105 L(server recv)=106 answer=B CORRECT
+    <Alice>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Alice> Causal / concurrent analysis of submissions:
+    <Alice>   Alice || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 76 <= 78); note L(Alice)=77 < L(Bob)=79 yet NOT causally ordered
+    <Alice>   Alice -> Carol  CAUSAL     : L(Carol last seen server ts)=102 > L(server recv of Alice)=78 => message path Alice -> server -> Carol
+    <Alice>   Bob -> Carol  CAUSAL     : L(Carol last seen server ts)=102 > L(server recv of Bob)=82 => message path Bob -> server -> Carol
+    <Alice> 
+    <Alice> Question 3: What does RMI stand for?
+    <Alice>   A. Remote Method Invocation
+    <Alice>   B. Runtime Memory Interface
+    <Alice>   C. Random Machine Instruction
+    <Alice>   D. Remote Module Internet
+[L=119] CLIENT-Alice   | Answer selected for Q3: A
+[L=120] CLIENT-Alice   | SEND ANSWER SUBMIT Q3 = A
+[L=121] SERVER         | RECV ANSWER for Q3 from Alice from CLIENT-Alice (carried ts=120)
+[L=122] SERVER         | Answer VALIDATED for Alice: A (correct)
+[L=123] SERVER         | SCORE UPDATED for Alice -> 30
+[L=124] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L=114] CLIENT-Bob     | SEND ROUND_RESULTS request Q2
+[L=125] SERVER         | RECV ROUND_RESULTS request for Q2 from CLIENT-Bob (carried ts=114)
+[L=126] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=125] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=124)
+    <Alice> Correct! +10 points.  Your score: 30
+    <Alice> Waiting for the other participants...
+[L=126] CLIENT-Alice   | SEND GET_QUESTION request
+[L=127] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=111)
+[L=128] SERVER         | SEND QUESTION 3 (distributed to Carol) to CLIENT-Carol
+[L=127] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=126)
+    <Bob> ROUND 2 RESULTS - Which language runs on the Java Virtual Machine? (correct: B)
+    <Bob> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Bob>   #1 Alice    CLIENT-Alice   L(submit)=77  L(server recv)=78  answer=B CORRECT
+    <Bob>   #2 Bob      CLIENT-Bob     L(submit)=79  L(server recv)=82  answer=B CORRECT
+    <Bob>   #3 Carol    CLIENT-Carol   L(submit)=105 L(server recv)=106 answer=B CORRECT
+    <Bob>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Bob> Causal / concurrent analysis of submissions:
+    <Bob>   Alice || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 76 <= 78); note L(Alice)=77 < L(Bob)=79 yet NOT causally ordered
+    <Bob>   Alice -> Carol  CAUSAL     : L(Carol last seen server ts)=102 > L(server recv of Alice)=78 => message path Alice -> server -> Carol
+    <Bob>   Bob -> Carol  CAUSAL     : L(Carol last seen server ts)=102 > L(server recv of Bob)=82 => message path Bob -> server -> Carol
+    <Bob> 
+    <Bob> Question 3: What does RMI stand for?
+    <Bob>   A. Remote Method Invocation
+    <Bob>   B. Runtime Memory Interface
+    <Bob>   C. Random Machine Instruction
+    <Bob>   D. Remote Module Internet
+[L=128] CLIENT-Bob     | Answer selected for Q3: Z
+[L=129] CLIENT-Bob     | SEND ANSWER SUBMIT Q3 = Z
+[L=129] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=126)
+[L=129] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=128)
+[L=130] CLIENT-Carol   | SEND ROUND_RESULTS request Q2
+[L=131] SERVER         | RECV ROUND_RESULTS request for Q2 from CLIENT-Carol (carried ts=130)
+[L=132] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=133] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=132)
+    <Carol> ROUND 2 RESULTS - Which language runs on the Java Virtual Machine? (correct: B)
+    <Carol> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Carol>   #1 Alice    CLIENT-Alice   L(submit)=77  L(server recv)=78  answer=B CORRECT
+    <Carol>   #2 Bob      CLIENT-Bob     L(submit)=79  L(server recv)=82  answer=B CORRECT
+    <Carol>   #3 Carol    CLIENT-Carol   L(submit)=105 L(server recv)=106 answer=B CORRECT
+    <Carol>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Carol> Causal / concurrent analysis of submissions:
+    <Carol>   Alice || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 76 <= 78); note L(Alice)=77 < L(Bob)=79 yet NOT causally ordered
+    <Carol>   Alice -> Carol  CAUSAL     : L(Carol last seen server ts)=102 > L(server recv of Alice)=78 => message path Alice -> server -> Carol
+    <Carol>   Bob -> Carol  CAUSAL     : L(Carol last seen server ts)=102 > L(server recv of Bob)=82 => message path Bob -> server -> Carol
+    <Carol> 
+    <Carol> Question 3: What does RMI stand for?
+    <Carol>   A. Remote Method Invocation
+    <Carol>   B. Runtime Memory Interface
+    <Carol>   C. Random Machine Instruction
+    <Carol>   D. Remote Module Internet
+[L=134] CLIENT-Carol   | Answer selected for Q3: A
+[L=135] CLIENT-Carol   | SEND ANSWER SUBMIT Q3 = A
+[L=136] SERVER         | RECV ANSWER for Q3 from Carol from CLIENT-Carol (carried ts=135)
+[L=137] SERVER         | Answer VALIDATED for Carol: A (correct)
+[L=138] SERVER         | SCORE UPDATED for Carol -> 30
+[L=139] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=140] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=139)
+    <Carol> Correct! +10 points.  Your score: 30
+    <Carol> Waiting for the other participants...
+[L=141] CLIENT-Carol   | SEND GET_QUESTION request
+[L=140] SERVER         | RECV ANSWER for Q3 from Bob from CLIENT-Bob (carried ts=129)
+[L=141] SERVER         | VALIDATION FAILED for Bob: invalid option 'Z'
+[L=142] SERVER         | SEND ANSWER_RESULT [INVALID_FORMAT] to CLIENT-Bob
+[L=143] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=141)
+[L=143] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=142)
+    <Bob> Invalid answer. Choose A, B, C or D.
+[L=144] CLIENT-Bob     | Answer selected for Q3: A
+[L=145] CLIENT-Bob     | SEND ANSWER SUBMIT Q3 = A
+[L=146] SERVER         | RECV ANSWER for Q3 from Bob from CLIENT-Bob (carried ts=145)
+[L=147] SERVER         | Answer VALIDATED for Bob: A (correct)
+[L=148] SERVER         | SCORE UPDATED for Bob -> 30
+[L=149] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L=150] SERVER         | ROUND 3 CLOSED: 3 answer(s) collected
+[L=151] SERVER         | QUESTION 4 DISTRIBUTION opened (3 active players)
+[L=150] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=149)
+    <Bob> Correct! +10 points.  Your score: 30
+    <Bob> Waiting for the other participants...
+[L=151] CLIENT-Bob     | SEND GET_QUESTION request
+[L=152] SERVER         | SEND QUESTION 4 (distributed to Alice) to CLIENT-Alice
+[L=153] SERVER         | SEND QUESTION 4 (distributed to Carol) to CLIENT-Carol
+[L=154] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=153)
+[L=155] CLIENT-Carol   | SEND ROUND_RESULTS request Q3
+[L=156] SERVER         | RECV ROUND_RESULTS request for Q3 from CLIENT-Carol (carried ts=155)
+[L=157] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=158] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=157)
+    <Carol> ROUND 3 RESULTS - What does RMI stand for? (correct: A)
+    <Carol> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Carol>   #1 Alice    CLIENT-Alice   L(submit)=120 L(server recv)=121 answer=A CORRECT
+    <Carol>   #2 Carol    CLIENT-Carol   L(submit)=135 L(server recv)=136 answer=A CORRECT
+    <Carol>   #3 Bob      CLIENT-Bob     L(submit)=145 L(server recv)=146 answer=A CORRECT
+    <Carol>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Carol> Causal / concurrent analysis of submissions:
+    <Carol>   Alice -> Carol  CAUSAL     : L(Carol last seen server ts)=132 > L(server recv of Alice)=121 => message path Alice -> server -> Carol
+    <Carol>   Alice -> Bob  CAUSAL     : L(Bob last seen server ts)=142 > L(server recv of Alice)=121 => message path Alice -> server -> Bob
+    <Carol>   Carol -> Bob  CAUSAL     : L(Bob last seen server ts)=142 > L(server recv of Carol)=136 => message path Carol -> server -> Bob
+    <Carol> 
+    <Carol> Question 4: Which data structure uses FIFO order?
+    <Carol>   A. Stack
+    <Carol>   B. Tree
+    <Carol>   C. Queue
+    <Carol>   D. Graph
+[L=159] CLIENT-Carol   | Answer selected for Q4: C
+[L=160] CLIENT-Carol   | SEND ANSWER SUBMIT Q4 = C
+[L=161] SERVER         | RECV ANSWER for Q4 from Carol from CLIENT-Carol (carried ts=160)
+[L=162] SERVER         | Answer VALIDATED for Carol: C (correct)
+[L=163] SERVER         | SCORE UPDATED for Carol -> 40
+[L=164] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=165] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=151)
+[L=166] SERVER         | SEND QUESTION 4 (distributed to Bob) to CLIENT-Bob
+[L=153] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=152)
+[L=154] CLIENT-Alice   | SEND ROUND_RESULTS request Q3
+[L=165] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=164)
+    <Carol> Correct! +10 points.  Your score: 40
+    <Carol> Waiting for the other participants...
+[L=166] CLIENT-Carol   | SEND GET_QUESTION request
+[L=167] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=166)
+[L=168] CLIENT-Bob     | SEND ROUND_RESULTS request Q3
+[L=167] SERVER         | RECV ROUND_RESULTS request for Q3 from CLIENT-Alice (carried ts=154)
+[L=168] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=169] SERVER         | RECV ROUND_RESULTS request for Q3 from CLIENT-Bob (carried ts=168)
+[L=170] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=169] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=168)
+    <Alice> ROUND 3 RESULTS - What does RMI stand for? (correct: A)
+    <Alice> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Alice>   #1 Alice    CLIENT-Alice   L(submit)=120 L(server recv)=121 answer=A CORRECT
+    <Alice>   #2 Carol    CLIENT-Carol   L(submit)=135 L(server recv)=136 answer=A CORRECT
+    <Alice>   #3 Bob      CLIENT-Bob     L(submit)=145 L(server recv)=146 answer=A CORRECT
+    <Alice>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Alice> Causal / concurrent analysis of submissions:
+    <Alice>   Alice -> Carol  CAUSAL     : L(Carol last seen server ts)=132 > L(server recv of Alice)=121 => message path Alice -> server -> Carol
+    <Alice>   Alice -> Bob  CAUSAL     : L(Bob last seen server ts)=142 > L(server recv of Alice)=121 => message path Alice -> server -> Bob
+    <Alice>   Carol -> Bob  CAUSAL     : L(Bob last seen server ts)=142 > L(server recv of Carol)=136 => message path Carol -> server -> Bob
+    <Alice> 
+    <Alice> Question 4: Which data structure uses FIFO order?
+    <Alice>   A. Stack
+    <Alice>   B. Tree
+    <Alice>   C. Queue
+    <Alice>   D. Graph
+[L=170] CLIENT-Alice   | Answer selected for Q4: C
+[L=171] CLIENT-Alice   | SEND ANSWER SUBMIT Q4 = C
+[L=171] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=170)
+    <Bob> ROUND 3 RESULTS - What does RMI stand for? (correct: A)
+    <Bob> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Bob>   #1 Alice    CLIENT-Alice   L(submit)=120 L(server recv)=121 answer=A CORRECT
+    <Bob>   #2 Carol    CLIENT-Carol   L(submit)=135 L(server recv)=136 answer=A CORRECT
+    <Bob>   #3 Bob      CLIENT-Bob     L(submit)=145 L(server recv)=146 answer=A CORRECT
+    <Bob>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Bob> Causal / concurrent analysis of submissions:
+    <Bob>   Alice -> Carol  CAUSAL     : L(Carol last seen server ts)=132 > L(server recv of Alice)=121 => message path Alice -> server -> Carol
+    <Bob>   Alice -> Bob  CAUSAL     : L(Bob last seen server ts)=142 > L(server recv of Alice)=121 => message path Alice -> server -> Bob
+    <Bob>   Carol -> Bob  CAUSAL     : L(Bob last seen server ts)=142 > L(server recv of Carol)=136 => message path Carol -> server -> Bob
+    <Bob> 
+    <Bob> Question 4: Which data structure uses FIFO order?
+    <Bob>   A. Stack
+    <Bob>   B. Tree
+    <Bob>   C. Queue
+    <Bob>   D. Graph
+[L=172] CLIENT-Bob     | Answer selected for Q4: A
+[L=173] CLIENT-Bob     | SEND ANSWER SUBMIT Q4 = A
+[L=171] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=166)
+[L=172] SERVER         | RECV ANSWER for Q4 from Alice from CLIENT-Alice (carried ts=171)
+[L=173] SERVER         | Answer VALIDATED for Alice: C (correct)
+[L=174] SERVER         | SCORE UPDATED for Alice -> 40
+[L=175] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L=176] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=175)
+    <Alice> Correct! +10 points.  Your score: 40
+    <Alice> Waiting for the other participants...
+[L=177] CLIENT-Alice   | SEND GET_QUESTION request
+[L=178] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=177)
+[L=179] SERVER         | RECV ANSWER for Q4 from Bob from CLIENT-Bob (carried ts=173)
+[L=180] SERVER         | Answer VALIDATED for Bob: A (incorrect)
+[L=181] SERVER         | SCORE UPDATED for Bob -> 30
+[L=182] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L=183] SERVER         | ROUND 4 CLOSED: 3 answer(s) collected
+[L=184] SERVER         | QUESTION 5 DISTRIBUTION opened (3 active players)
+[L=185] SERVER         | SEND QUESTION 5 (distributed to Carol) to CLIENT-Carol
+[L=186] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=185)
+[L=187] CLIENT-Carol   | SEND ROUND_RESULTS request Q4
+[L=186] SERVER         | SEND QUESTION 5 (distributed to Alice) to CLIENT-Alice
+[L=183] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=182)
+    <Bob> Incorrect answer.  Your score: 30
+    <Bob> Waiting for the other participants...
+[L=184] CLIENT-Bob     | SEND GET_QUESTION request
+[L=188] SERVER         | RECV ROUND_RESULTS request for Q4 from CLIENT-Carol (carried ts=187)
+[L=189] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=190] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=184)
+[L=191] SERVER         | SEND QUESTION 5 (distributed to Bob) to CLIENT-Bob
+[L=192] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=191)
+[L=193] CLIENT-Bob     | SEND ROUND_RESULTS request Q4
+[L=194] SERVER         | RECV ROUND_RESULTS request for Q4 from CLIENT-Bob (carried ts=193)
+[L=195] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=187] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=186)
+[L=188] CLIENT-Alice   | SEND ROUND_RESULTS request Q4
+[L=190] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=189)
+    <Carol> ROUND 4 RESULTS - Which data structure uses FIFO order? (correct: C)
+    <Carol> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Carol>   #1 Carol    CLIENT-Carol   L(submit)=160 L(server recv)=161 answer=C CORRECT
+    <Carol>   #2 Alice    CLIENT-Alice   L(submit)=171 L(server recv)=172 answer=C CORRECT
+    <Carol>   #3 Bob      CLIENT-Bob     L(submit)=173 L(server recv)=179 answer=A wrong
+    <Carol>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Carol> Causal / concurrent analysis of submissions:
+    <Carol>   Carol -> Alice  CAUSAL     : L(Alice last seen server ts)=168 > L(server recv of Carol)=161 => message path Carol -> server -> Alice
+    <Carol>   Carol -> Bob  CAUSAL     : L(Bob last seen server ts)=170 > L(server recv of Carol)=161 => message path Carol -> server -> Bob
+    <Carol>   Alice || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 170 <= 172); note L(Alice)=171 < L(Bob)=173 yet NOT causally ordered
+    <Carol> 
+    <Carol> Question 5: Which keyword is used to inherit a class in Java?
+    <Carol>   A. implements
+    <Carol>   B. extends
+    <Carol>   C. inherits
+    <Carol>   D. instanceof
+[L=191] CLIENT-Carol   | Answer selected for Q5: B
+[L=192] CLIENT-Carol   | SEND ANSWER SUBMIT Q5 = B
+[L=196] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=195)
+    <Bob> ROUND 4 RESULTS - Which data structure uses FIFO order? (correct: C)
+    <Bob> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Bob>   #1 Carol    CLIENT-Carol   L(submit)=160 L(server recv)=161 answer=C CORRECT
+    <Bob>   #2 Alice    CLIENT-Alice   L(submit)=171 L(server recv)=172 answer=C CORRECT
+    <Bob>   #3 Bob      CLIENT-Bob     L(submit)=173 L(server recv)=179 answer=A wrong
+    <Bob>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Bob> Causal / concurrent analysis of submissions:
+    <Bob>   Carol -> Alice  CAUSAL     : L(Alice last seen server ts)=168 > L(server recv of Carol)=161 => message path Carol -> server -> Alice
+    <Bob>   Carol -> Bob  CAUSAL     : L(Bob last seen server ts)=170 > L(server recv of Carol)=161 => message path Carol -> server -> Bob
+    <Bob>   Alice || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 170 <= 172); note L(Alice)=171 < L(Bob)=173 yet NOT causally ordered
+    <Bob> 
+    <Bob> Question 5: Which keyword is used to inherit a class in Java?
+    <Bob>   A. implements
+    <Bob>   B. extends
+    <Bob>   C. inherits
+    <Bob>   D. instanceof
+[L=197] CLIENT-Bob     | Answer selected for Q5: B
+[L=198] CLIENT-Bob     | SEND ANSWER SUBMIT Q5 = B
+[L=196] SERVER         | RECV ANSWER for Q5 from Carol from CLIENT-Carol (carried ts=192)
+[L=197] SERVER         | Answer VALIDATED for Carol: B (correct)
+[L=198] SERVER         | SCORE UPDATED for Carol -> 50
+[L=199] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Carol
+[L=200] SERVER         | RECV ROUND_RESULTS request for Q4 from CLIENT-Alice (carried ts=188)
+[L=201] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=202] SERVER         | RECV ANSWER for Q5 from Bob from CLIENT-Bob (carried ts=198)
+[L=203] SERVER         | Answer VALIDATED for Bob: B (correct)
+[L=204] SERVER         | SCORE UPDATED for Bob -> 40
+[L=205] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Bob
+[L=200] CLIENT-Carol   | RECV ANSWER_RESULT from SERVER (carried ts=199)
+    <Carol> Correct! +10 points.  Your score: 50
+    <Carol> Waiting for the other participants...
+[L=201] CLIENT-Carol   | SEND GET_QUESTION request
+[L=202] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=201)
+    <Alice> ROUND 4 RESULTS - Which data structure uses FIFO order? (correct: C)
+    <Alice> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Alice>   #1 Carol    CLIENT-Carol   L(submit)=160 L(server recv)=161 answer=C CORRECT
+    <Alice>   #2 Alice    CLIENT-Alice   L(submit)=171 L(server recv)=172 answer=C CORRECT
+    <Alice>   #3 Bob      CLIENT-Bob     L(submit)=173 L(server recv)=179 answer=A wrong
+    <Alice>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Alice> Causal / concurrent analysis of submissions:
+    <Alice>   Carol -> Alice  CAUSAL     : L(Alice last seen server ts)=168 > L(server recv of Carol)=161 => message path Carol -> server -> Alice
+    <Alice>   Carol -> Bob  CAUSAL     : L(Bob last seen server ts)=170 > L(server recv of Carol)=161 => message path Carol -> server -> Bob
+    <Alice>   Alice || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 170 <= 172); note L(Alice)=171 < L(Bob)=173 yet NOT causally ordered
+    <Alice> 
+    <Alice> Question 5: Which keyword is used to inherit a class in Java?
+    <Alice>   A. implements
+    <Alice>   B. extends
+    <Alice>   C. inherits
+    <Alice>   D. instanceof
+[L=203] CLIENT-Alice   | Answer selected for Q5: B
+[L=204] CLIENT-Alice   | SEND ANSWER SUBMIT Q5 = B
+[L=206] CLIENT-Bob     | RECV ANSWER_RESULT from SERVER (carried ts=205)
+    <Bob> Correct! +10 points.  Your score: 40
+    <Bob> Waiting for the other participants...
+[L=207] CLIENT-Bob     | SEND GET_QUESTION request
+[L=206] SERVER         | RECV ANSWER for Q5 from Alice from CLIENT-Alice (carried ts=204)
+[L=207] SERVER         | Answer VALIDATED for Alice: B (correct)
+[L=208] SERVER         | SCORE UPDATED for Alice -> 50
+[L=209] SERVER         | SEND ANSWER_RESULT [ACCEPTED] to CLIENT-Alice
+[L=210] SERVER         | ROUND 5 CLOSED: 3 answer(s) collected
+[L=211] SERVER         | QUIZ FINISHED
+[L=212] SERVER         | RECV GET_QUESTION request from CLIENT-Bob (carried ts=207)
+[L=213] SERVER         | SEND QUESTION [ACCEPTED] to CLIENT-Bob
+[L=214] SERVER         | RECV GET_QUESTION request from CLIENT-Carol (carried ts=201)
+[L=215] SERVER         | SEND QUESTION [ACCEPTED] to CLIENT-Carol
+[L=214] CLIENT-Bob     | RECV QUESTION message from SERVER (carried ts=213)
+[L=215] CLIENT-Bob     | SEND ROUND_RESULTS request Q5
+[L=216] SERVER         | RECV ROUND_RESULTS request for Q5 from CLIENT-Bob (carried ts=215)
+[L=217] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Bob
+[L=216] CLIENT-Carol   | RECV QUESTION message from SERVER (carried ts=215)
+[L=217] CLIENT-Carol   | SEND ROUND_RESULTS request Q5
+[L=218] SERVER         | RECV ROUND_RESULTS request for Q5 from CLIENT-Carol (carried ts=217)
+[L=219] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Carol
+[L=218] CLIENT-Bob     | RECV ROUND_RESULTS response from SERVER (carried ts=217)
+    <Bob> ROUND 5 RESULTS - Which keyword is used to inherit a class in Java? (correct: B)
+    <Bob> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Bob>   #1 Carol    CLIENT-Carol   L(submit)=192 L(server recv)=196 answer=B CORRECT
+    <Bob>   #2 Bob      CLIENT-Bob     L(submit)=198 L(server recv)=202 answer=B CORRECT
+    <Bob>   #3 Alice    CLIENT-Alice   L(submit)=204 L(server recv)=206 answer=B CORRECT
+    <Bob>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Bob> Causal / concurrent analysis of submissions:
+    <Bob>   Carol || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 195 <= 196); note L(Carol)=192 < L(Bob)=198 yet NOT causally ordered
+    <Bob>   Carol -> Alice  CAUSAL     : L(Alice last seen server ts)=201 > L(server recv of Carol)=196 => message path Carol -> server -> Alice
+    <Bob>   Bob || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 201 <= 202); note L(Bob)=198 < L(Alice)=204 yet NOT causally ordered
+    <Bob> 
+    <Bob> Quiz has finished.
+[L=219] CLIENT-Bob     | SEND LEADERBOARD request
+[L=220] SERVER         | RECV LEADERBOARD request from CLIENT-Bob (carried ts=219)
+[L=221] SERVER         | SEND LEADERBOARD [ACCEPTED] to CLIENT-Bob
+[L=220] CLIENT-Carol   | RECV ROUND_RESULTS response from SERVER (carried ts=219)
+    <Carol> ROUND 5 RESULTS - Which keyword is used to inherit a class in Java? (correct: B)
+    <Carol> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Carol>   #1 Carol    CLIENT-Carol   L(submit)=192 L(server recv)=196 answer=B CORRECT
+    <Carol>   #2 Bob      CLIENT-Bob     L(submit)=198 L(server recv)=202 answer=B CORRECT
+    <Carol>   #3 Alice    CLIENT-Alice   L(submit)=204 L(server recv)=206 answer=B CORRECT
+    <Carol>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Carol> Causal / concurrent analysis of submissions:
+    <Carol>   Carol || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 195 <= 196); note L(Carol)=192 < L(Bob)=198 yet NOT causally ordered
+    <Carol>   Carol -> Alice  CAUSAL     : L(Alice last seen server ts)=201 > L(server recv of Carol)=196 => message path Carol -> server -> Alice
+    <Carol>   Bob || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 201 <= 202); note L(Bob)=198 < L(Alice)=204 yet NOT causally ordered
+    <Carol> 
+    <Carol> Quiz has finished.
+[L=221] CLIENT-Carol   | SEND LEADERBOARD request
+[L=222] SERVER         | RECV LEADERBOARD request from CLIENT-Carol (carried ts=221)
+[L=223] SERVER         | SEND LEADERBOARD [ACCEPTED] to CLIENT-Carol
+[L=210] CLIENT-Alice   | RECV ANSWER_RESULT from SERVER (carried ts=209)
+    <Alice> Correct! +10 points.  Your score: 50
+    <Alice> Waiting for the other participants...
+[L=211] CLIENT-Alice   | SEND GET_QUESTION request
+[L=222] CLIENT-Bob     | RECV LEADERBOARD response from SERVER (carried ts=221)
+    <Bob> LEADERBOARD (score desc, then player ID)
+    <Bob>   1. Alice    (P1) - 50 points
+    <Bob>   2. Carol    (P3) - 50 points
+    <Bob>   3. Bob      (P2) - 40 points
+    <Bob>   4. Dave     (P4) - 10 points  [left]
+    <Bob> 
+[L=224] CLIENT-Carol   | RECV LEADERBOARD response from SERVER (carried ts=223)
+    <Carol> LEADERBOARD (score desc, then player ID)
+    <Carol>   1. Alice    (P1) - 50 points
+    <Carol>   2. Carol    (P3) - 50 points
+    <Carol>   3. Bob      (P2) - 40 points
+    <Carol>   4. Dave     (P4) - 10 points  [left]
+    <Carol> 
+[L=224] SERVER         | RECV GET_QUESTION request from CLIENT-Alice (carried ts=211)
+[L=225] SERVER         | SEND QUESTION [ACCEPTED] to CLIENT-Alice
+[L=226] CLIENT-Alice   | RECV QUESTION message from SERVER (carried ts=225)
+[L=227] CLIENT-Alice   | SEND ROUND_RESULTS request Q5
+[L=228] SERVER         | RECV ROUND_RESULTS request for Q5 from CLIENT-Alice (carried ts=227)
+[L=229] SERVER         | SEND ROUND_RESULTS [ACCEPTED] to CLIENT-Alice
+[L=230] CLIENT-Alice   | RECV ROUND_RESULTS response from SERVER (carried ts=229)
+    <Alice> ROUND 5 RESULTS - Which keyword is used to inherit a class in Java? (correct: B)
+    <Alice> Deterministic order = (Lamport submit timestamp, client process ID):
+    <Alice>   #1 Carol    CLIENT-Carol   L(submit)=192 L(server recv)=196 answer=B CORRECT
+    <Alice>   #2 Bob      CLIENT-Bob     L(submit)=198 L(server recv)=202 answer=B CORRECT
+    <Alice>   #3 Alice    CLIENT-Alice   L(submit)=204 L(server recv)=206 answer=B CORRECT
+    <Alice>   --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+    <Alice> Causal / concurrent analysis of submissions:
+    <Alice>   Carol || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 195 <= 196); note L(Carol)=192 < L(Bob)=198 yet NOT causally ordered
+    <Alice>   Carol -> Alice  CAUSAL     : L(Alice last seen server ts)=201 > L(server recv of Carol)=196 => message path Carol -> server -> Alice
+    <Alice>   Bob || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 201 <= 202); note L(Bob)=198 < L(Alice)=204 yet NOT causally ordered
+    <Alice> 
+    <Alice> Quiz has finished.
+[L=231] CLIENT-Alice   | SEND LEADERBOARD request
+[L=232] SERVER         | RECV LEADERBOARD request from CLIENT-Alice (carried ts=231)
+[L=233] SERVER         | SEND LEADERBOARD [ACCEPTED] to CLIENT-Alice
+[L=234] CLIENT-Alice   | RECV LEADERBOARD response from SERVER (carried ts=233)
+    <Alice> LEADERBOARD (score desc, then player ID)
+    <Alice>   1. Alice    (P1) - 50 points
+    <Alice>   2. Carol    (P3) - 50 points
+    <Alice>   3. Bob      (P2) - 40 points
+    <Alice>   4. Dave     (P4) - 10 points  [left]
+    <Alice> 
+
+=== RESULTS CHECKS ===
+   [PASS] quiz finished
+ Normal execution / scores:
+   final scores = {Alice=50, Bob=40, Carol=50, Dave=10}
+   [PASS] Alice scored 50 (all correct)
+   [PASS] Bob scored 40 (Q1,Q2,Q3,Q5 correct; Q3 retried after invalid Z; Q4 wrong)
+   [PASS] Carol scored 50
+   [PASS] Dave scored 10 (left after Q1)
+ Invalid operations:
+   [PASS] bad option 'Z' was retried by Bob
+   [PASS] duplicate answer rejected
+   [PASS] wrong question number rejected
+ Concurrent events (round 1: every client had the question before any answered):
+   [PASS] round 1 has 6 submission pairs, all concurrent
+ Causal events (round 2: Carol requested Q2 after Alice's answer reached the server):
+   [PASS] round 2: Alice's submission -> Carol's submission is CAUSAL
+ Lamport clock rules:
+   [PASS] each process's timestamps strictly increase
+   [PASS] every RECV event timestamp > carried timestamp (max(C,Tm)+1)
+
+=== SERVER REPORT: deterministic ordering and concurrency analysis ===
+ROUND 1 RESULTS - What is the capital of India? (correct: B)
+Deterministic order = (Lamport submit timestamp, client process ID):
+  #1 Alice    CLIENT-Alice   L(submit)=31  L(server recv)=58  answer=B CORRECT
+  #2 Carol    CLIENT-Carol   L(submit)=32  L(server recv)=50  answer=B CORRECT
+  #3 Dave     CLIENT-Dave    L(submit)=34  L(server recv)=54  answer=B CORRECT
+  #4 Bob      CLIENT-Bob     L(submit)=35  L(server recv)=46  answer=B CORRECT
+Causal / concurrent analysis of submissions:
+  Bob || Carol  CONCURRENT : no message path in either direction (Carol had only seen server ts 29 <= 46); note L(Carol)=32 < L(Bob)=35 yet NOT causally ordered
+  Bob || Dave  CONCURRENT : no message path in either direction (Dave had only seen server ts 31 <= 46); note L(Dave)=34 < L(Bob)=35 yet NOT causally ordered
+  Bob || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 46); note L(Alice)=31 < L(Bob)=35 yet NOT causally ordered
+  Carol || Dave  CONCURRENT : no message path in either direction (Dave had only seen server ts 31 <= 50); note L(Carol)=32 < L(Dave)=34 yet NOT causally ordered
+  Carol || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 50); note L(Alice)=31 < L(Carol)=32 yet NOT causally ordered
+  Dave || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 28 <= 54); note L(Alice)=31 < L(Dave)=34 yet NOT causally ordered
+
+ROUND 2 RESULTS - Which language runs on the Java Virtual Machine? (correct: B)
+Deterministic order = (Lamport submit timestamp, client process ID):
+  #1 Alice    CLIENT-Alice   L(submit)=77  L(server recv)=78  answer=B CORRECT
+  #2 Bob      CLIENT-Bob     L(submit)=79  L(server recv)=82  answer=B CORRECT
+  #3 Carol    CLIENT-Carol   L(submit)=105 L(server recv)=106 answer=B CORRECT
+  --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+Causal / concurrent analysis of submissions:
+  Alice || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 76 <= 78); note L(Alice)=77 < L(Bob)=79 yet NOT causally ordered
+  Alice -> Carol  CAUSAL     : L(Carol last seen server ts)=102 > L(server recv of Alice)=78 => message path Alice -> server -> Carol
+  Bob -> Carol  CAUSAL     : L(Carol last seen server ts)=102 > L(server recv of Bob)=82 => message path Bob -> server -> Carol
+
+ROUND 3 RESULTS - What does RMI stand for? (correct: A)
+Deterministic order = (Lamport submit timestamp, client process ID):
+  #1 Alice    CLIENT-Alice   L(submit)=120 L(server recv)=121 answer=A CORRECT
+  #2 Carol    CLIENT-Carol   L(submit)=135 L(server recv)=136 answer=A CORRECT
+  #3 Bob      CLIENT-Bob     L(submit)=145 L(server recv)=146 answer=A CORRECT
+  --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+Causal / concurrent analysis of submissions:
+  Alice -> Carol  CAUSAL     : L(Carol last seen server ts)=132 > L(server recv of Alice)=121 => message path Alice -> server -> Carol
+  Alice -> Bob  CAUSAL     : L(Bob last seen server ts)=142 > L(server recv of Alice)=121 => message path Alice -> server -> Bob
+  Carol -> Bob  CAUSAL     : L(Bob last seen server ts)=142 > L(server recv of Carol)=136 => message path Carol -> server -> Bob
+
+ROUND 4 RESULTS - Which data structure uses FIFO order? (correct: C)
+Deterministic order = (Lamport submit timestamp, client process ID):
+  #1 Carol    CLIENT-Carol   L(submit)=160 L(server recv)=161 answer=C CORRECT
+  #2 Alice    CLIENT-Alice   L(submit)=171 L(server recv)=172 answer=C CORRECT
+  #3 Bob      CLIENT-Bob     L(submit)=173 L(server recv)=179 answer=A wrong
+  --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+Causal / concurrent analysis of submissions:
+  Carol -> Alice  CAUSAL     : L(Alice last seen server ts)=168 > L(server recv of Carol)=161 => message path Carol -> server -> Alice
+  Carol -> Bob  CAUSAL     : L(Bob last seen server ts)=170 > L(server recv of Carol)=161 => message path Carol -> server -> Bob
+  Alice || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 170 <= 172); note L(Alice)=171 < L(Bob)=173 yet NOT causally ordered
+
+ROUND 5 RESULTS - Which keyword is used to inherit a class in Java? (correct: B)
+Deterministic order = (Lamport submit timestamp, client process ID):
+  #1 Carol    CLIENT-Carol   L(submit)=192 L(server recv)=196 answer=B CORRECT
+  #2 Bob      CLIENT-Bob     L(submit)=198 L(server recv)=202 answer=B CORRECT
+  #3 Alice    CLIENT-Alice   L(submit)=204 L(server recv)=206 answer=B CORRECT
+  --  Dave     CLIENT-Dave    no answer (left or timed out by admin)
+Causal / concurrent analysis of submissions:
+  Carol || Bob  CONCURRENT : no message path in either direction (Bob had only seen server ts 195 <= 196); note L(Carol)=192 < L(Bob)=198 yet NOT causally ordered
+  Carol -> Alice  CAUSAL     : L(Alice last seen server ts)=201 > L(server recv of Carol)=196 => message path Carol -> server -> Alice
+  Bob || Alice  CONCURRENT : no message path in either direction (Alice had only seen server ts 201 <= 202); note L(Bob)=198 < L(Alice)=204 yet NOT causally ordered
+
+LEADERBOARD (score desc, then player ID)
+  1. Alice    (P1) - 50 points
+  2. Carol    (P3) - 50 points
+  3. Bob      (P2) - 40 points
+  4. Dave     (P4) - 10 points  [left]
+
+=== Equal-timestamp events across processes (concurrent by Lamport rule) ===
+   L=1 -> [CLIENT-Alice, CLIENT-Bob, CLIENT-Carol, CLIENT-Dave, SERVER]
+   L=26 -> [CLIENT-Dave, SERVER]
+   L=27 -> [CLIENT-Dave, SERVER]
+   L=29 -> [CLIENT-Alice, SERVER]
+   L=30 -> [CLIENT-Alice, CLIENT-Carol, SERVER]
+   L=31 -> [CLIENT-Alice, CLIENT-Carol, SERVER]
+   L=32 -> [CLIENT-Carol, CLIENT-Dave, SERVER]
+   L=33 -> [CLIENT-Bob, CLIENT-Dave, SERVER]
+
+=== SUMMARY: 16 passed, 0 failed ===
+Logs written to /home/claude/out/DistributedQuizCompetition/logs
